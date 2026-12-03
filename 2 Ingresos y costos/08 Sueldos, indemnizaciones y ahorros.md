@@ -13,7 +13,12 @@ $$\text{Costo anual} = \text{Sueldo mensual} \times 13 \times (1 + CS)$$
 
 - **13** = 12 sueldos + **SAC** (aguinaldo). [Clase 16/10]
 - **CS** = cargas sociales del enunciado (40%, 45%, 55%…).
+- **"Sueldo bruto"** se usa tal cual: **no** se pasa a neto. El neto (en mano) es el bruto menos los **aportes** del empleado (~17%), que la empresa retiene y deposita igual. Las **contribuciones** (CS) van encima del bruto. [Consulta Claude 1/12]
 - Va como **EAI**.
+
+> [!tip] Las CS también van × 13 y × cantidad de empleados
+> - El SAC también paga cargas sociales, así que las CS se aplican sobre los **13** sueldos, no sobre 12.
+> - Si separás sueldos y CS en dos líneas, multiplicá **las dos** por la cantidad de empleados. Error real en el Parcial: CS = 1.200 × 13 = 15.600 (una sola persona) en vez de 4 × 1.200 × 13 = **62.400**. [Consulta Claude 29/11]
 
 | Ejercicio | Dato | Costo anual |
 |---|---|---:|
@@ -59,7 +64,7 @@ $$\text{Costo anual} = \text{Honorarios mensuales} \times 12$$
 ## 4. Indemnización por despido
 
 - Es **EAI** en el año en que se paga (si es "como inicio del proyecto" → **año 0**, con IIGG en el año 0). [Clase 16/10] [Clase 20/10]
-- **Se calcula como dice el enunciado.** En la vida real es 1 sueldo por año de antigüedad + 2 de preaviso, sobre el **mayor sueldo sin SAC**. [Clase 23/10]
+- **Se calcula como dice el enunciado.** Recuperatorio Farmaplus: *"un sueldo bruto por cada año de antigüedad"* → 3 × 2.500 × 6 = **45.000**, **sin** CS (la planilla las sumó y daba 63.000). [Consulta Claude 2/12] En la vida real es 1 sueldo por año de antigüedad + 2 de preaviso, sobre el **mayor sueldo sin SAC**. [Clase 23/10]
 - Solo existe en **empresas en marcha**: una startup no indemniza. [Clase 16/10]
 - **No entra al Working Capital** (no es operación del negocio). [Clase 16/10] [Clase 23/10]
 

@@ -43,8 +43,47 @@ $$K_e = R_f + \beta\,(R_m - R_f) \;[+\; RP]$$
 > [!tip] Ej 50: beta con una función
 > *"Las acciones de Piletazo son más volátiles que el mercado… f(x) = x² − 1,3x + 0,9, cuyas raíces son 0,5 y 1,8."* Más volátil que el mercado → β > 1 → **β = 1,8**. [Planilla amigo]
 
+> [!tip] Beta con un ángulo (Parcial 2026 1er cuatri)
+> *"El valor de mercado de la acción respecto del mercado muestra una aproximación lineal con un ángulo de 35 grados."*
+> La β es la **pendiente** de la recta (rendimiento del mercado en x, de la acción en y) → $\beta = \tan(\alpha)$.
+> - 45° → β = 1 (se mueve igual que el mercado) · < 45° → β < 1 · > 45° → β > 1.
+> - **β = tan 35° = 0,7002**. Excel: `=TAN(RADIANES(35))` (TAN trabaja en radianes).
+> - ❌ 35/90 = 0,389: con esa cuenta 45° daría 0,5. Y lo que sale es la **β**, no el rendimiento esperado (ese es el Ke).
+> - Ke = 4,5% + 0,7002 × (12% − 4,5%) + 4,92% (492 pb) = **14,67%**.
+> [Consulta Claude 02/12]
+
 > [!note] Beta por regresión (ej 48)
 > $\beta = \dfrac{Cov(R_m, R_{acción})}{Var(R_m)}$. Es cosa de Excel: **no se toma en el parcial**. [Clase 20/10]
+
+> [!warning] El riesgo país se SUMA, no se multiplica
+> Error real en el Parcial: `=Rf+β*(Rm-Rf)*RP` dio 4,88%. Correcto: `=Rf+β*(Rm-Rf)+RP` → 4,5% + 1,2 × 7% + 4,5% = **17,4%**. [Consulta Claude 29/11]
+
+> [!important] Riesgo país a partir de dos bonos (Recuperatorio Farmaplus)
+> *"Tasa libre de riesgo 4,5% (bono del Tesoro de EE.UU.); un bono soberano argentino de plazo similar rinde 9,5%."* [Consulta Claude 2/12]
+> - Bono de EE.UU. → **Rf** = 4,5%.
+> - Bono argentino → **RP = spread** = 9,5% − 4,5% = **5%** (así se mide el EMBI). "Plazo similar" está para que la comparación sea justa.
+> - ❌ Usar 9,5% como RP: contarías la Rf dos veces. ❌ Usar 9,5% como Rf: no está libre de riesgo.
+> - Ke = 4,5% + 0,95 × (10,5% − 4,5%) + 5% = **15,2%**.
+
+> [!warning] "Costo de la deuda **neto del efecto impositivo**" → no se multiplica por (1 − T)
+> Si el enunciado da el Kd **después** de impuestos (Farmaplus: 6,5%), va directo: WACC = Ke · Xe + Kd_neto · Xd. Multiplicarlo por 0,65 descuenta el escudo dos veces. (En la planilla pasó primero × 0,65 y después × **0,35**: las dos están mal.) [Consulta Claude 2/12]
+> Farmaplus: Xd = 0,25 / 1,25 = 20% → WACC = 0,8 × 15,2% + 0,2 × 6,5% = **13,46%**.
+
+> [!note] Beta de una cadena de farmacias
+> Anexo: Retail (Online) 1,35 · Software 1,20 · Healthcare Products 1,05 · Information Services 1,00 · **Retail (Drugs) 0,95**. Farmaplus es una cadena de farmacias → **Retail (Drugs)**. Healthcare Products son **fabricantes** (la planilla usó 1,05 al principio). Software y Retail Online describen el **proyecto**, pero el WACC es el de la empresa antes del proyecto. → ⚠️ [[Dudas abiertas para consultar]] #38
+
+> [!note] Rf a 5 años o a 10 años: no se hace ninguna cuenta
+> - Las dos son tasas **anuales**: "bono a 10 años al 5%" es 5% **por año**, no en total. No se divide ni se lleva al plazo del proyecto. Entra directo en el CAPM.
+> - En la realidad son distintas (la de 10 años suele ser algo mayor) y lo ideal es usar el plazo parecido al del proyecto. Pero eso es **qué tasa elegir**, no una conversión. Si el enunciado da una sola Rf, va esa.
+> - La única cuenta posible es por el **tipo** de tasa (TNA o mensual → TEA, ver [[03 Tasas de interés]]), no por el plazo.
+> - Teoría general, no se vio en clase. [Consulta Claude 29/11] → ⚠️ [[Dudas abiertas para consultar]] #28
+
+> [!note] Tabla de betas por sector con D/E Ratio (Damodaran)
+> - **Se toma la beta del sector y listo.** La cátedra no desapalanca ni reapalanca (ver sección 6).
+> - Elegí el sector **de tu negocio**, no el de tus clientes. Parcial AdManager: un ERP SaaS para agencias de publicidad → **Software (1,20)**, no Advertising (1,40). Escribí la justificación: es la trampa del anexo.
+> - El **D/E de la tabla** sirve, como mucho, para los pesos Xd/Xe si el enunciado no da otra estructura (ver sección 4). Si da préstamo, balance o una relación deuda/PN de la empresa, el D/E de la tabla sobra.
+> - Bielsista (libros, no se toma): Hamada. $\beta_U = \dfrac{\beta_L}{1 + (1-t)\,D/E_{sector}}$ y $\beta_L = \beta_U\,[1 + (1-t)\,D/E_{propio}]$.
+> - [Consulta Claude 29/11] → ⚠️ [[Dudas abiertas para consultar]] #29
 
 ## 3. Kd: promedio ponderado de las deudas existentes
 
@@ -66,6 +105,12 @@ $$K_d = \frac{\sum D_i \cdot k_i}{\sum D_i}$$
 > *"Si no tenés estructura de la deuda, Kd = 0."* [Clase 20/10]
 > El ej 47 se va a corregir agregando un Kd actual del 10%. [Clase 20/10]
 
+> [!note] Hay deuda (Xd > 0) pero no te dan su tasa (Parcial AdManager)
+> "Kd = 0" tiene sentido cuando la empresa **no tiene deuda** (Xd = 0). Si el enunciado dice que la deuda es 2/3 del PN, la deuda existe, y Kd = 0 diría que el 40% de la financiación es gratis.
+> Criterio usado: tomar como referencia la tasa a la que **el banco financia hoy** a la empresa (la del préstamo del proyecto, pasada a TEA), escrito como **supuesto**. No es meter el préstamo en el Kd: es usar su tasa como precio de mercado de la deuda.
+> Parcial: TNA 12% cap. mensual → Kd = 1,01¹² − 1 = **12,68%**. WACC = 0,6 × 17,4% + 0,4 × 12,68% × 0,65 = **13,74%**.
+> Mencioná la otra lectura (Kd = 0) y por qué la descartás. [Consulta Claude 29/11] → ⚠️ [[Dudas abiertas para consultar]] #30
+
 ## 4. Xe y Xd
 
 | Fuente del dato | Cómo |
@@ -75,6 +120,13 @@ $$K_d = \frac{\sum D_i \cdot k_i}{\sum D_i}$$
 | **Balance** | Sacás **proveedores**: $X_d$ = deudas financieras / (deudas financieras + PN) [Clase 16/10] [Clase 20/10] |
 
 *"Siempre tengo que tomar los valores de mercado por sobre los valores contables. Si no tengo los datos del mercado, voy al balance."* [Clase 16/10]
+
+> [!important] Si te dan la relación deuda / PN (P/PN o D/E)
+> Con **P** = deuda financiera y **PN** = patrimonio neto:
+> $$X_d = \frac{P}{P + PN} = \frac{P/PN}{1 + P/PN} \qquad X_e = 1 - X_d$$
+> **"La deuda representa 2/3 del PN"** → P/PN = 2/3 → $X_d = \dfrac{2/3}{5/3} = \mathbf{40\%}$, $X_e = 60\%$.
+> Verificación: PN = 3, P = 2 → total 5 → 2/5 y 3/5.
+> ❌ Error típico: Xd = 2/3 = 66,7%. Eso es deuda **sobre el PN**; Xd va sobre el **total**. [Consulta Claude 29/11]
 
 > [!example] Ej 36 (balance)
 > Deudas 300.000 · PN = 152.600 + 4.444 = 157.044 · Proveedores 41.531 (**afuera**).

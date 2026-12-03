@@ -50,6 +50,7 @@ Está armado **en orden incremental**: cada nota usa lo de las anteriores. Si es
 19. [[19 Errores comunes y trampas]]
 20. [[20 Ejercicio integrador - Flamingo resuelto]]
 21. [[21 Mapa de ejercicios de la guía]]: qué tema practica cada ejercicio.
+22. [[22 Resumen de aprendizajes para el parcial]]: todos los cuidados, separados por tema.
 22. [[Dudas abiertas para consultar]]
     - Extra: [[Estrella (ej 47) - trampas del ejercicio]]
 23. [[Glosario]]
@@ -99,3 +100,4 @@ flowchart TD
 | **[Clase 23/10]** | Jorge, víspera del parcial: quebranto, gracia, licencias del 51, WC, desinstalación |
 | **[Resumen amigo]** | `Resumen_Pro_Tips.md` |
 | **[Planilla amigo]** | Resoluciones en la planilla (Template, EJ 1, Calamar, 19, 27, 30, 31, Flamingo, Bielsa, Toldo, 36, 37, 42, 47, 48, 50) |
+| **[Consulta Claude 29/11]** (y fechas siguientes) | Dudas consultadas con Claude mientras resolvía el Parcial (AdManager Cloud), el Recuperatorio (Farmaplus) y el Parcial 2026 1er cuatri (sensores IoT). **No es palabra de la cátedra**: es teoría general o razonamiento. Los puntos dudosos están en [[Dudas abiertas para consultar]] |

@@ -33,7 +33,7 @@ Para practicar un tema, buscá los ejercicios con ✅. "Resuelto" indica dónde 
 | 33 | Automotriz, 2 líneas | | ✅ | ✅ valor de venta % | | | | | — |
 | 34 | **Flamingo** | ✅ | ✅ | ✅ terreno | ✅ meses de CV | | | | **[[20 Ejercicio integrador - Flamingo resuelto]]** · Planilla |
 | 35 | Ferrocarril | ✅ | ✅ | | | | | | — (equilibrio) |
-| 36 | ERP | | ✅ consultoría, mantenimiento, indemnización, ahorro | ✅ licencias + reinv. | ✅ días | ✅ alemán | ✅ Kd 30/70, balance | | Planilla (parcial) |
+| 36 | ERP | | ✅ consultoría, mantenimiento, indemnización, ahorro | ✅ licencias + reinv. | ✅ días | ✅ alemán | ✅ Kd 30/70, balance, Ke = ROE | | Planilla · [36 - ERP - Preguntas y respuestas](../Ejercicios%20Resueltos/36%20-%20ERP/36%20-%20ERP%20-%20Preguntas%20y%20respuestas.md) |
 | 37 | Software ML | ✅ | ✅ sueldos 13 × CS | ✅ reinv. | ✅ déficit | ✅ francés bimestral | ✅ CAPM | | Planilla |
 | 38 | Pozo petrolero | ✅ | ✅ | ✅ reinv. por capacidad | ✅ | ✅ francés | ✅ | | — |
 | 39 | Ampliación agraria | ✅ | ✅ | ✅ reemplazo, flete, desinstalación | ✅ **recupero 80%** | | | | — |

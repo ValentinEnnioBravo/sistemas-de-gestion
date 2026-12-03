@@ -1,0 +1,1307 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machete SDG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: menú lateral claro + una sección por vez en una hoja blanca; en papel, todo seguido y compacto */
+:root{
+  --bg:#f5f6f8; --surface:#ffffff; --ink:#1b2130; --muted:#5f6878; --faint:#8a93a3; --line:#e4e7ec; --soft:#f2f4f7;
+  --accent:#2d55c4; --accent-soft:#edf1fb;
+  --iai:#21794a; --iai-bg:#e8f3ec; --eai:#b0392f; --eai-bg:#f8ebea;
+  --gnd:#6a45a6; --gnd-bg:#f0ebf7; --inai:#2a62a6; --inai-bg:#e9f0f9;
+  --enai:#a35d0f; --enai-bg:#f8efe2; --res:#3d4556; --res-bg:#eef0f3;
+  --warn:#8f6212; --warn-bg:#fbf4e4; --key:#2d55c4; --key-bg:#eef2fb; --ok:#21794a; --ok-bg:#ebf5ef; --bad:#b0392f; --bad-bg:#faeeed;
+  --s1:#3b5b92; --s2:#2f7d57; --s3:#a2502e; --s4:#6f4fa6; --s5:#257a80; --s6:#2f63a8; --s7:#5a52b5; --s8:#a63d63;
+  --font-body:"Inter",system-ui,"Segoe UI",Roboto,Arial,sans-serif;
+  --font-head:"Space Grotesk","Inter","Segoe UI",sans-serif;
+  --font-math:"Cambria Math",Cambria,"STIX Two Math","Times New Roman",serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 var(--font-body)}
+.s1{--sc:var(--s1)} .s2{--sc:var(--s2)} .s3{--sc:var(--s3)} .s4{--sc:var(--s4)}
+.s5{--sc:var(--s5)} .s6{--sc:var(--s6)} .s7{--sc:var(--s7)} .s8{--sc:var(--s8)}
+
+/* tipografía */
+h1,h2,h3,h4{font-family:var(--font-head);color:var(--ink);text-wrap:balance;line-height:1.25}
+h1{font-size:28px;font-weight:700;margin:0 0 4px;letter-spacing:-.4px}
+h2{font-size:30px;font-weight:700;margin:0 0 8px;letter-spacing:-.5px}
+h2::before{content:"";display:block;width:40px;height:4px;border-radius:2px;background:var(--sc);margin-bottom:16px}
+h3{font-size:20px;font-weight:600;margin:44px 0 14px;padding-top:28px;border-top:1px solid var(--line)}
+h4{font-size:15.5px;font-weight:600;margin:0 0 8px}
+* + h4{margin-top:16px}
+p{margin:0 0 10px}
+ul,ol{margin:0 0 10px;padding-left:20px}
+li{margin:4px 0}
+li::marker{color:var(--faint)}
+b,strong{font-weight:600}
+code{font-size:.9em;background:var(--soft);padding:1px 5px;border-radius:4px}
+.muted{color:var(--muted)}
+.small{font-size:13px;color:var(--muted)}
+
+/* bloques */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:20px;margin:14px 0}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;margin:14px 0}
+.grid2>*,.grid3>*{min-width:0}
+.card{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:var(--surface)}
+.card>:last-child{margin-bottom:0}
+.card.case{background:var(--soft);border-color:transparent}
+.card.feature{border:1.5px solid var(--accent);background:var(--surface)}
+.box{border-radius:10px;padding:14px 18px;margin:14px 0}
+.box>:last-child{margin-bottom:0}
+.box .tt{display:block;font-weight:600;margin-bottom:4px}
+.box.key{background:var(--key-bg)} .box.key .tt{color:var(--key)}
+.box.warn{background:var(--warn-bg)} .box.warn .tt{color:var(--warn)}
+.box.ok{background:var(--ok-bg)} .box.ok .tt{color:var(--ok)}
+.box.bad{background:var(--bad-bg)} .box.bad .tt{color:var(--bad)}
+
+/* tablas */
+table{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:14px;background:var(--surface)}
+th,td{padding:8px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;border-bottom:1.5px solid var(--line)}
+tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+td.c,th.c{text-align:center}
+.card table{background:transparent}
+tr.r-iai td:first-child{box-shadow:inset 3px 0 0 var(--iai)}
+tr.r-eai td:first-child{box-shadow:inset 3px 0 0 var(--eai)}
+tr.r-gnd td:first-child{box-shadow:inset 3px 0 0 var(--gnd)}
+tr.r-inai td:first-child{box-shadow:inset 3px 0 0 var(--inai)}
+tr.r-enai td:first-child{box-shadow:inset 3px 0 0 var(--enai)}
+tr.r-res td{background:var(--res-bg);font-weight:600}
+.sym td:first-child{font-family:var(--font-math);font-size:16px;white-space:nowrap;width:1%;color:var(--accent)}
+
+/* fórmulas */
+.f{font-family:var(--font-math);font-size:18px;background:var(--soft);border-radius:10px;padding:14px 18px;margin:12px 0;text-align:center;overflow-x:auto}
+.f.big{font-size:21px;padding:18px}
+.fi{font-family:var(--font-math);font-size:1.08em;white-space:nowrap}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px}
+.frac>span{padding:0 4px;line-height:1.3}
+.frac>span:first-child{border-bottom:1px solid currentColor}
+
+/* chips de filas */
+.chip{display:inline-block;padding:1px 8px;border-radius:999px;font-weight:600;font-size:12px;line-height:1.6;white-space:nowrap}
+.iai{color:var(--iai);background:var(--iai-bg)} .eai{color:var(--eai);background:var(--eai-bg)}
+.gnd{color:var(--gnd);background:var(--gnd-bg)} .inai{color:var(--inai);background:var(--inai-bg)}
+.enai{color:var(--enai);background:var(--enai-bg)} .res{color:var(--res);background:var(--res-bg)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+
+/* payback */
+.pb th,.pb td{text-align:center;font-size:15px;padding:10px}
+.pb th:first-child{text-align:left}
+.pb .neg{color:var(--eai);background:var(--eai-bg);font-weight:600}
+.pb .pos{color:var(--iai);background:var(--iai-bg);font-weight:600}
+.pb .last{background:var(--warn-bg);color:var(--warn);font-weight:700}
+.pb .hit{box-shadow:inset 0 0 0 2px var(--accent)}
+
+/* portada */
+.cover{margin-bottom:28px}
+.cover .muted{font-size:15px}
+.toc{display:none}
+
+/* navegación */
+nav.side,.pager{display:none}
+@media screen{
+  body{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh}
+  nav.side{display:block;position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--surface);border-right:1px solid var(--line);padding:28px 14px 40px}
+  nav.side .brand{font-family:var(--font-head);font-weight:700;font-size:17px;padding:0 10px}
+  nav.side .sub{font-size:13px;color:var(--muted);padding:2px 10px 18px}
+  nav.side a{display:block;text-decoration:none;color:inherit;border-radius:8px}
+  nav.side a:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+  nav.side a.sec-link{display:flex;align-items:center;gap:10px;padding:8px 10px;font-weight:500;font-size:14.5px;margin-top:2px}
+  nav.side a.sec-link .dot{width:8px;height:8px;border-radius:50%;flex:none}
+  nav.side a.sec-link:hover{background:var(--soft)}
+  nav.side a.sec-link.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+  nav.side .subs{display:none;padding:4px 0 10px 28px}
+  nav.side .subs.on{display:block}
+  nav.side .subs a{font-size:13px;padding:4px 10px;color:var(--muted);line-height:1.4}
+  nav.side .subs a:hover{color:var(--ink);background:var(--soft)}
+  .page{max-width:980px;width:100%;margin:0 auto;padding-block:44px 64px;padding-left:max(28px,env(safe-area-inset-left,0px));padding-right:max(28px,env(safe-area-inset-right,0px))}
+  section.sec{display:none;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:40px 48px 36px}
+  section.sec.active{display:block}
+  section.sec>h3:first-of-type{margin-top:28px}
+  h3{scroll-margin-top:20px}
+  .pager{display:flex;justify-content:space-between;gap:12px;margin-top:44px;padding-top:20px;border-top:1px solid var(--line)}
+  .pager a{text-decoration:none;color:var(--accent);font-weight:600;font-size:14px;padding:8px 2px}
+  .pager a:hover{text-decoration:underline}
+  .pager span{flex:1}
+}
+@media screen and (max-width:900px){
+  body{grid-template-columns:1fr}
+  nav.side{top:env(safe-area-inset-top,0px);height:auto;z-index:5;padding:8px max(12px,env(safe-area-inset-left,0px));display:flex;gap:4px;overflow-x:auto;white-space:nowrap;border-right:0;border-bottom:1px solid var(--line)}
+  nav.side .brand,nav.side .sub,nav.side .subs{display:none!important}
+  nav.side a.sec-link{margin:0;font-size:13.5px}
+  .page{padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  section.sec{padding:26px 18px 24px;border-radius:12px}
+  h2{font-size:25px}
+  table{display:block;overflow-x:auto}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+/* papel: compacto */
+@page{size:A4;margin:10mm 10mm 11mm}
+@media print{
+  body{display:block;background:#fff;font:10px/1.45 var(--font-body)}
+  nav.side,.pager{display:none!important}
+  .page{max-width:none;padding:0}
+  .cover{border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+  .toc{display:flex;flex-wrap:wrap;gap:4px;font-size:9px}
+  .toc span{padding:1px 6px;border-radius:10px;color:#fff;font-weight:600}
+  h1{font-size:20px}
+  section.sec{display:block!important;border:0;padding:0;border-radius:0;break-before:page}
+  section.sec:first-of-type{break-before:auto}
+  h2{font-size:19px;margin-bottom:4px}
+  h2::before{height:3px;margin-bottom:8px}
+  h3{font-size:13px;margin:14px 0 6px;padding-top:8px;break-after:avoid}
+  h4{font-size:11px;margin-bottom:3px;break-after:avoid}
+  * + h4{margin-top:6px}
+  p{margin-bottom:5px} ul,ol{margin-bottom:5px;padding-left:15px} li{margin:1px 0}
+  .small{font-size:9px}
+  .grid2{grid-template-columns:1fr 1fr;gap:8px;margin:6px 0}
+  .grid3{grid-template-columns:1fr 1fr 1fr;gap:8px;margin:6px 0}
+  .card{padding:7px 10px;border-radius:7px}
+  .box{padding:6px 10px;margin:6px 0;border-radius:7px}
+  .card,.box,table,.f{break-inside:avoid}
+  table{font-size:9.5px;margin:4px 0 7px}
+  th{font-size:8px}
+  th,td{padding:3px 5px}
+  .sym td:first-child{font-size:11px}
+  .f{font-size:12.5px;padding:6px 10px;margin:5px 0;border-radius:6px}
+  .f.big{font-size:14px;padding:8px}
+  .chip{font-size:8.5px;padding:0 5px}
+  .pb th,.pb td{font-size:11px;padding:4px 6px}
+}
+</style>
+</head>
+<body>
+<nav class="side" id="side"><div class="brand">Machete SDG</div><div class="sub">Evaluación de proyectos</div></nav>
+<div class="page">
+
+<div class="cover">
+  <div>
+    <h1>Machete · Sistemas de Gestión</h1>
+    <div class="muted">Evaluación de proyectos: flujo de fondos, VAN, financiación, WACC y quebranto</div>
+  </div>
+  <div class="toc">
+    <span style="background:var(--s1)">1 Fundamentos</span><span style="background:var(--s2)">2 Ingresos</span><span style="background:var(--s3)">3 Costos</span><span style="background:var(--s4)">4 Inversiones</span><span style="background:var(--s5)">5 Working Capital</span><span style="background:var(--s6)">6 Financiación</span><span style="background:var(--s7)">7 WACC</span><span style="background:var(--s8)">8 Quebranto</span>
+  </div>
+</div>
+
+<!-- ============================================================ 1 -->
+<section class="sec s1">
+<h2>1 · Fundamentos</h2>
+
+<h3>1.1 Conceptos generales</h3>
+<div class="box key"><span class="tt">Regla de oro: solo lo incremental</span>
+Al flujo entra únicamente lo que <b>aparece, desaparece o cambia por hacer el proyecto</b>. Para cada dato preguntá: <i>«¿esto existiría igual si NO hago el proyecto?»</i> Si existe igual y no se sacrifica nada, no va. Si aparece, desaparece o cambia, va como ingreso, egreso o ahorro.</div>
+
+<div class="grid2">
+<div class="card"><h4>Devengado</h4>
+Un ingreso o un costo se imputa al <b>período en que se genera</b>, no cuando se cobra o se paga.
+<ul>
+<li>La venta de diciembre que se cobra en enero va <b>entera en el año en que se vendió</b>. No se parte la venta entre años.</li>
+<li>El desfasaje entre cobros y pagos se trata <b>solo en el Working Capital</b>.</li>
+<li>Por esto los costos van sobre lo <b>vendido</b>: fabricar no es pérdida (baja la caja, sube mercaderías). El costo pasa a resultados cuando vendés (CMV).</li>
+</ul></div>
+<div class="card"><h4>Neto / netear</h4>
+<b>Netear</b> es compensar un importe contra otro y quedarte con la diferencia.
+<ul>
+<li><b>Venta neta</b> = venta bruta neteada de devoluciones, descuentos e IIBB.</li>
+<li><b>IVA</b>: débito − crédito fiscal se netean y dan ≈ 0 → no va al flujo.</li>
+<li><b>Neto de impuestos</b> = ya multiplicado por (1 − T). Ej.: "costo de la deuda neto del efecto impositivo" ya trae el escudo adentro.</li>
+<li>Sueldo <b>neto</b> (en mano) ≠ <b>bruto</b>. En el flujo va siempre el bruto.</li>
+</ul></div>
+<div class="card"><h4>Costo hundido · costo de oportunidad · costo incremental</h4>
+<table>
+<tr><th>Concepto</th><th>Qué es</th><th>¿Va?</th></tr>
+<tr><td><b>Hundido</b></td><td>Ya se gastó; no cambia con la decisión</td><td>❌ No</td></tr>
+<tr><td><b>Oportunidad</b></td><td>Lo que dejás de ganar por usar un recurso propio en el proyecto (un espacio que podrías alquilar)</td><td>✅ <span class="chip eai">EAI</span></td></tr>
+<tr><td><b>Incremental</b></td><td>Aparece o cambia por el proyecto</td><td>✅ Sí</td></tr>
+</table>
+<span class="small">Espejo del costo de oportunidad: si el proyecto <b>libera</b> un espacio y hay una oferta para alquilarlo, ese alquiler es <span class="chip iai">IAI</span> (una sola vez, no además un costo de oportunidad).</span></div>
+<div class="card"><h4>Tiempo y horizonte</h4>
+<ul>
+<li><b>Año 0</b> = arranque: inversiones, WC inicial, préstamo recibido, indemnizaciones del inicio.</li>
+<li><b>"A comienzo del año N"</b> = final del año N−1 → va en la <b>columna N−1</b>.</li>
+<li><b>Horizonte</b> = años que se evalúan. No tiene por qué coincidir con la vida útil.</li>
+<li><b>Todo lo que empieza en el proyecto termina en el proyecto</b>: al final se venden (o dan de baja) los activos, se recupera el WC y se cancela la deuda.</li>
+<li><b>Supuestos</b>: escribilos cuando falta un dato, pero no inventes algo que se puede calcular.</li>
+</ul></div>
+</div>
+
+<h3>1.2 Estructura del flujo de fondos</h3>
+<div class="legend"><span class="chip iai">IAI ingreso afecto</span><span class="chip eai">EAI egreso afecto</span><span class="chip gnd">GND gasto no desembolsable</span><span class="chip inai">INAI ingreso no afecto</span><span class="chip enai">ENAI egreso no afecto</span><span class="chip res">Resultado</span></div>
+<table>
+<tr><th style="width:18%">Fila</th><th style="width:34%">Definición</th><th>Qué va</th></tr>
+<tr class="r-iai"><td><b>1 · IAI</b><br><span class="muted">Ingresos afectos a impuestos</span></td><td>Ingresos que pasan por el estado de resultados → generan impuesto</td><td>Venta neta · precio de venta de activos · ahorros (de personal, de costos, licencias que se dejan de pagar) · alquiler de un espacio liberado · la parte recuperada del WC cuando el recupero es parcial</td></tr>
+<tr class="r-eai"><td><b>2 · EAI</b><br><span class="muted">Egresos afectos</span></td><td>Gastos que pasan por resultados → bajan el impuesto</td><td>Costos variables (sobre lo vendido) · fijos · sueldos + CS · comisiones · regalías · licencias periódicas · <b>intereses</b> · indemnizaciones · costo de oportunidad · capacitaciones · desinstalación · obsolescencia</td></tr>
+<tr class="r-gnd"><td><b>3 · GND</b><br><span class="muted">Gastos no desembolsables</span></td><td>Gastos contables <b>sin salida de caja</b>. Se restan solo para calcular bien el impuesto</td><td>Depreciaciones · <b>valor libro</b> de lo que se vende o da de baja · quebranto trasladado · el WC total en un recupero parcial</td></tr>
+<tr class="r-res"><td>4 · UAI</td><td colspan="2">Utilidad antes de impuestos = IAI − EAI − GND</td></tr>
+<tr class="r-res"><td>5 · IIGG</td><td colspan="2">UAI × T. Pago si UAI &gt; 0 · ahorro si UAI &lt; 0 (con la empresa ganando) · 0 si la empresa está en quebranto</td></tr>
+<tr class="r-res"><td>6 · UN</td><td colspan="2">Utilidad neta = UAI − IIGG</td></tr>
+<tr class="r-gnd"><td><b>7 · Ajustes GND</b></td><td>Se devuelven los GND de la fila 3 con signo contrario</td><td>Mismos importes que la fila 3, sumando</td></tr>
+<tr class="r-inai"><td><b>8 · INAI</b><br><span class="muted">Ingresos no afectos</span></td><td>Entradas de caja <b>permutativas</b>: no son ganancia</td><td>Préstamo recibido · recupero del WC · recupero de IVA diferido · aporte no reembolsable</td></tr>
+<tr class="r-enai"><td><b>9 · ENAI</b><br><span class="muted">Egresos no afectos</span></td><td>Salidas de caja permutativas: no son gasto</td><td>Inversión inicial y reinversiones (por el <b>total</b>) · ΔWC · amortización de capital del préstamo · cancelación de deuda · IVA de inversiones (si su recupero se difiere)</td></tr>
+<tr class="r-res"><td>10 · Flujo de caja</td><td colspan="2">UN + Ajustes + INAI − ENAI</td></tr>
+</table>
+
+<div class="grid2">
+<div class="card"><h4>¿Por qué arriba o abajo de la utilidad?</h4>
+<ul>
+<li><b>Arriba</b> (IAI, EAI, GND): lo que pasa por <b>ganancias y pérdidas</b>. Cambia el impuesto.</li>
+<li><b>Abajo</b> (INAI, ENAI): movimientos <b>permutativos</b> del patrimonio. Compro una máquina: baja la caja, sube un activo. No hay ganancia ni pérdida → no paga ni ahorra impuesto.</li>
+</ul>
+<h4>¿Por qué se ajustan los GND?</h4>
+La depreciación o el valor libro son gastos para el fisco pero <b>no sale plata</b>. Se restan para que el impuesto salga más bajo (escudo fiscal = GND × T) y se vuelven a sumar para que el flujo muestre solo la caja real.</div>
+<div class="card"><h4>La utilidad (UAI) y su signo</h4>
+<ul>
+<li><b>UAI &gt; 0</b>: el proyecto agrega ganancia contable a la empresa → paga IIGG.</li>
+<li><b>UAI &lt; 0</b>: el proyecto da pérdida contable ese año. <b>No quiere decir que pierda caja</b>: puede tener GND grandes (depreciaciones, VL) que no son salida de plata.</li>
+</ul>
+<h4>El IIGG y su signo</h4>
+<p>Pensá la fila IIGG como <b>−UAI × T</b>:</p>
+<ul>
+<li>UAI = +100 → IIGG = <b>−35</b>: es un <b>egreso</b>, pagás impuesto.</li>
+<li>UAI = −100 → IIGG = <b>+35</b>: es un <b>ingreso</b>, un ahorro. La pérdida del proyecto se compensa con las ganancias del resto de la empresa, que paga menos.</li>
+<li>Empresa en <b>quebranto</b> ese año → IIGG = 0 (ver sección 8).</li>
+<li><b>Sí se calcula IIGG en el año 0</b> si hay algo afecto (venta de un activo viejo, indemnización, licencia pagada).</li>
+</ul></div>
+</div>
+
+<div class="box ok"><span class="tt">Escudo fiscal: lo que nos "cubre" de impuestos</span>
+Todo lo que se resta arriba de la UAI baja el impuesto en <b>importe × T</b>: depreciaciones · valor libro al vender (si VL &gt; venta, la pérdida ahorra impuesto) · <b>intereses</b> del préstamo · pérdidas del proyecto (si la empresa gana) · quebranto trasladado negativo · indemnizaciones · costo de oportunidad. Por eso al préstamo nunca se lo carga como cuota entera: el interés es EAI (deduce) y el capital ENAI (no deduce).</div>
+
+<h4>Dónde va cada cosa (casos borde)</h4>
+<table>
+<tr><th>Concepto</th><th>Fila</th><th>Nota</th></tr>
+<tr><td>Depreciación</td><td><span class="chip gnd">GND</span> + ajuste</td><td>Lineal al 100% (residual 0), desde el año siguiente a la compra</td></tr>
+<tr><td>Venta de un activo</td><td><span class="chip iai">IAI</span> precio · <span class="chip gnd">GND</span> VL + ajuste</td><td>El impuesto se paga solo por la diferencia venta − VL</td></tr>
+<tr><td>Activo que ya tenía la empresa y se trae</td><td><span class="chip gnd">GND</span> + ajuste</td><td>Solo su depreciación pendiente; su compra es hundida</td></tr>
+<tr><td>Préstamo recibido / intereses / capital</td><td><span class="chip inai">INAI</span> / <span class="chip eai">EAI</span> / <span class="chip enai">ENAI</span></td><td>Nunca la cuota entera</td></tr>
+<tr><td>Quebranto trasladado</td><td><span class="chip gnd">GND</span> año siguiente + ajuste</td><td>Ver sección 8</td></tr>
+<tr><td>Costo de oportunidad</td><td><span class="chip eai">EAI</span></td><td>Va al flujo; <b>no</b> al WC</td></tr>
+<tr><td>IVA</td><td>No va</td><td>Salvo que su recupero se difiera años (ver 3.4)</td></tr>
+<tr><td>Inversión en WC / recupero</td><td><span class="chip enai">ENAI</span> / <span class="chip inai">INAI</span></td><td>No se deprecia</td></tr>
+<tr><td>Inversión financiada en parte</td><td><span class="chip enai">ENAI</span> por el total</td><td>El préstamo va aparte en INAI. Nunca "inversión neta del préstamo"</td></tr>
+<tr><td>Empresa que nunca paga impuestos (pérdidas acumuladas)</td><td>IIGG = 0 en todos los años</td><td>No se traslada nada</td></tr>
+</table>
+
+<h3>1.3 Costos hundidos y trampas: lo que NO va</h3>
+<div class="grid2">
+<div class="card"><h4>❌ No va porque se hace igual</h4>
+<ul>
+<li>Estudios de mercado, investigaciones o pruebas <b>ya pagados</b>.</li>
+<li>Empleados que ya están, se asignan al proyecto y <b>cobran lo mismo</b>.</li>
+<li>Gastos de estructura que <b>no cambian</b> (gerencia general, oficina central), salvo la parte que aumente.</li>
+<li>Activos de la empresa que <b>no son del proyecto</b> (aunque el enunciado cuente qué pasa con ellos).</li>
+<li>Deudas e intereses <b>previos</b> de la empresa.</li>
+<li>El <b>préstamo nuevo</b> dentro del WACC (todavía no existe).</li>
+<li>Ventas que el proyecto no cambia (si un canal nuevo absorbe clientes que ya compraban, solo cuenta lo que se mueve).</li>
+</ul></div>
+<div class="card"><h4>⚠️ Parece hundido pero SÍ va</h4>
+<ul>
+<li>Espacio propio sin uso que se podría alquilar → <b>costo de oportunidad</b> (EAI).</li>
+<li>Activo viejo que se usa en el proyecto → su <b>depreciación pendiente</b> (GND) y su baja/venta al final.</li>
+<li>Empleado existente que hace <b>horas extra</b> o al que hay que reemplazar → solo lo incremental.</li>
+<li>Puestos que el proyecto <b>elimina</b> → ahorro (IAI).</li>
+<li>Para el <b>costo del producto / markup</b> sí se incluyen los empleados y activos existentes, aunque no vayan al flujo.</li>
+</ul></div>
+</div>
+
+<h3>1.4 Evaluación con proyecto vs. sin proyecto</h3>
+<div class="f">Flujo incremental = Flujo CON proyecto − Flujo SIN proyecto</div>
+<div class="grid2">
+<table>
+<tr><th>El concepto está…</th><th>En el flujo incremental</th></tr>
+<tr><td>Solo <b>con</b> proyecto</td><td>Con su signo</td></tr>
+<tr><td>Solo <b>sin</b> proyecto</td><td>Con el signo <b>invertido</b></td></tr>
+<tr><td>En los dos, igual</td><td>Se cancela: no va</td></tr>
+<tr><td>En los dos, distinto</td><td>La diferencia</td></tr>
+</table>
+<table>
+<tr><th>Lo que desaparece (estaba sin proyecto)…</th><th>…entra como</th></tr>
+<tr><td><span class="chip eai">EAI</span> que deja de pagarse</td><td><span class="chip iai">IAI</span> (ahorro)</td></tr>
+<tr><td><span class="chip iai">IAI</span> que se pierde</td><td><span class="chip eai">EAI</span></td></tr>
+<tr><td><span class="chip enai">ENAI</span> que ya no se hace</td><td><span class="chip inai">INAI</span></td></tr>
+<tr><td><span class="chip inai">INAI</span> que se pierde</td><td><span class="chip enai">ENAI</span></td></tr>
+<tr><td><span class="chip gnd">GND</span> que se pierde (depreciación del activo viejo)</td><td>GND con signo contrario (escudo que se pierde)</td></tr>
+</table>
+</div>
+<p class="small muted">Afecto o no afecto depende de si pasa por resultados, no del signo: al invertir el signo la fila mantiene su tipo.</p>
+
+<h3>1.5 Tasas de interés</h3>
+<div class="grid2">
+<div class="card"><h4>Las tasas</h4>
+<table>
+<tr><th>Tasa</th><th>Qué es</th></tr>
+<tr><td><b>TNA</b> (nominal anual)</td><td>Tasa "de cartel". No se usa directo: se divide por las capitalizaciones del año para sacar la tasa del período. "Tasa anual del X% capitalizable mensualmente" es una TNA.</td></tr>
+<tr><td><b>Tasa efectiva del período</b> (TEM, bimestral…)</td><td>La que realmente se aplica en cada período. TEM = TNA / 12.</td></tr>
+<tr><td><b>TEA</b> (efectiva anual)</td><td>Lo que realmente rinde o cuesta en un año, con la capitalización incluida.</td></tr>
+<tr><td><b>Tasa de descuento</b></td><td>La que descuenta los flujos para el VAN (WACC, costo de oportunidad, tasa de corte, de resguardo).</td></tr>
+<tr><td><b>Tasa del préstamo</b></td><td>La que arma la tabla de cuotas. Distinta de la de descuento.</td></tr>
+</table>
+<div class="box warn" style="margin-bottom:0">El flujo es <b>anual</b>: toda tasa se pasa a <b>TEA</b> antes de usarla (VAN, préstamo, WACC). Comparar tasas siempre en efectiva: a igual TNA, cuanto más frecuente la capitalización, mayor la TEA.</div>
+</div>
+<div class="card"><h4>Fórmulas</h4>
+<p><b>TEA desde una TNA</b> capitalizable m veces por año:</p>
+<div class="f">TEA = <span class="fi">(1 + <span class="frac"><span>TNA</span><span>m</span></span>)<sup>m</sup> − 1</span></div>
+<p><b>TEA desde una tasa efectiva de período</b> (k períodos en el año):</p>
+<div class="f">TEA = (1 + i<sub>período</sub>)<sup>k</sup> − 1</div>
+<p><b>TEM</b>:</p>
+<div class="f">TEM = <span class="frac"><span>TNA</span><span>12</span></span> &nbsp;&nbsp;·&nbsp;&nbsp; TEM = (1 + TEA)<sup>1/12</sup> − 1</div>
+<p><b>Forma general</b> (en días):</p>
+<div class="f">i<sub>(w)</sub> = <span class="fi">(1 + J<sub>(t)</sub> · <span class="frac"><span>t</span><span>u<sub>t</sub></span></span>)<sup>w/t</sup> − 1</span></div>
+<p><b>Valor presente</b>:</p>
+<div class="f">VP = <span class="frac"><span>VF</span><span>(1 + i)<sup>n</sup></span></span></div>
+</div>
+</div>
+<div class="grid2">
+<table class="sym">
+<tr><th>Símbolo</th><th>Significado</th></tr>
+<tr><td>i</td><td>Tasa efectiva del período que estás usando (en decimal: 5% = 0,05)</td></tr>
+<tr><td>m</td><td>Cantidad de capitalizaciones en el año (mensual 12, bimestral 6…)</td></tr>
+<tr><td>J<sub>(t)</sub></td><td>La TNA, capitalizable cada <i>t</i> días</td></tr>
+<tr><td>t</td><td>Días de cada período de capitalización (30 si es mensual)</td></tr>
+<tr><td>u<sub>t</sub></td><td>Días del año comercial: 360</td></tr>
+<tr><td>J<sub>(t)</sub>·t/u<sub>t</sub></td><td>La tasa efectiva de un período de <i>t</i> días (= TNA/m)</td></tr>
+<tr><td>w</td><td>Días del plazo de la tasa que querés obtener (360 para la TEA)</td></tr>
+<tr><td>w/t</td><td>Cuántos períodos de capitalización entran en ese plazo (el exponente; = m si w = 360)</td></tr>
+<tr><td>i<sub>(w)</sub></td><td>Tasa efectiva resultante para <i>w</i> días</td></tr>
+<tr><td>VP / VF / n</td><td>Valor presente (hoy) / valor futuro / cantidad de períodos que separan los dos</td></tr>
+</table>
+<table>
+<tr><th>Capitalización</th><th class="n">m</th><th class="n">t (días)</th></tr>
+<tr><td>Mensual</td><td class="n">12</td><td class="n">30</td></tr>
+<tr><td>Bimestral / "a 60 días"</td><td class="n">6</td><td class="n">60</td></tr>
+<tr><td>Trimestral / "a 90 días"</td><td class="n">4</td><td class="n">90</td></tr>
+<tr><td>Semestral</td><td class="n">2</td><td class="n">180</td></tr>
+<tr><td>Anual</td><td class="n">1</td><td class="n">360</td></tr>
+</table>
+</div>
+
+<h3>1.6 VAN, TIR y Payback</h3>
+<div class="grid2">
+<div class="card"><h4>VAN · Valor Actual Neto</h4>
+<div class="f big">VAN = FC<sub>0</sub> + <span class="fi">∑<sub>t=1</sub><sup>n</sup> <span class="frac"><span>FC<sub>t</sub></span><span>(1 + r)<sup>t</sup></span></span></span></div>
+<table class="sym">
+<tr><td>FC<sub>0</sub></td><td>Flujo del año 0 (casi siempre negativo). <b>No se descuenta</b></td></tr>
+<tr><td>FC<sub>t</sub></td><td>Flujo de caja del año t (la última fila del template)</td></tr>
+<tr><td>r</td><td>Tasa de descuento <b>efectiva anual</b>: la tasa exigida (WACC)</td></tr>
+<tr><td>n</td><td>Último año del horizonte</td></tr>
+</table>
+<p class="small">Excel: <code>=VNA(r; FC1:FCn) + FC0</code>. VNA no incluye el año 0.</p>
+</div>
+<div class="card"><h4>Cómo interpretarlo</h4>
+<p>La tasa r es lo que <b>exigen</b> los que financian la empresa (accionistas y acreedores, ponderados en el WACC). Es su <b>costo de oportunidad</b>: lo que ganarían con una alternativa de riesgo parecido. El VAN mide cuánta riqueza, en pesos de hoy, deja el proyecto <b>por encima</b> de ese rendimiento.</p>
+<table>
+<tr><th>VAN</th><th>Significa</th></tr>
+<tr><td><b>&gt; 0</b></td><td>Rinde <b>más</b> que la tasa exigida → agrega valor → conviene</td></tr>
+<tr><td><b>= 0</b></td><td>Rinde <b>exactamente</b> lo exigido → indiferente</td></tr>
+<tr><td><b>&lt; 0</b></td><td>Rinde <b>menos</b> que lo exigido. <b>No quiere decir que pierda plata</b>: puede ganar, pero menos que la alternativa</td></tr>
+</table>
+<div class="box key"><span class="tt">Para justificar</span>"El VAN es positivo/negativo: el proyecto rinde más/menos que el X% que exigen los accionistas (WACC), por lo que agrega/destruye valor." Flujos grandes <b>al final</b> son más sensibles a la tasa.</div>
+</div>
+</div>
+
+<div class="grid2">
+<div class="card"><h4>TIR · Tasa Interna de Retorno</h4>
+<div class="f">TIR = la tasa r que hace VAN = 0</div>
+<ul>
+<li>Es el rendimiento <b>propio</b> del proyecto, en %.</li>
+<li><b>TIR &gt; tasa exigida</b> → VAN &gt; 0 · <b>TIR &lt; tasa</b> → VAN &lt; 0 · <b>TIR = tasa</b> → VAN = 0.</li>
+<li>Es <b>única</b> solo si los flujos cambian de signo una vez (VAN decreciente). Con varios cambios de signo puede haber varias TIR o ninguna. Sin flujos negativos no existe.</li>
+<li>No se calcula a mano: se interpreta.</li>
+</ul></div>
+<div class="card"><h4>¿Por qué una TIR "buena" puede venir con un VAN malo?</h4>
+<ul>
+<li><b>Es un %, no plata</b>: un proyecto chico puede tener TIR altísima y VAN chico. Entre proyectos que compiten, manda el que tiene <b>mayor VAN</b>, no mayor TIR.</li>
+<li><b>"Buena" no alcanza</b>: lo que importa es compararla con la tasa exigida. Una TIR de 30% es mala si el WACC es 40%.</li>
+<li><b>Supuesto de reinversión</b>: la TIR supone que los flujos se reinvierten a la propia TIR; el VAN, a la tasa exigida (más realista).</li>
+<li><b>Flujos no convencionales</b> (signos que alternan): la TIR puede ser múltiple o engañosa.</li>
+<li>La TIR es una sola tasa para todo el horizonte; no puede reflejar tasas distintas por año.</li>
+</ul></div>
+</div>
+
+<div class="card feature"><h4>Payback · Período de recupero</h4>
+<p>Se arma el <b>flujo acumulado</b> y se busca el <b>primer año en que deja de ser negativo</b>.</p>
+<table class="pb">
+<tr><th>Año</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr>
+<tr><th>Flujo de caja</th><td class="neg">−1.000</td><td class="pos">300</td><td class="pos">400</td><td class="pos hit">500</td><td class="pos">600</td></tr>
+<tr><th>Acumulado</th><td class="neg">−1.000</td><td class="neg">−700</td><td class="neg last">−300</td><td class="pos hit">+200</td><td class="pos">+800</td></tr>
+</table>
+<div class="f big">Payback = <span class="fi">año del último acumulado negativo + <span class="frac"><span>| acumulado negativo |</span><span>flujo del año siguiente</span></span></span></div>
+<div class="f">Payback = 2 + <span class="frac"><span>300</span><span>500</span></span> = <b>2,6 años</b> &nbsp;(0,6 × 12 = 7,2 → 2 años y ~7 meses)</div>
+<ul>
+<li>Se cuenta <b>el primer año</b> en que se recupera, aunque después el acumulado vuelva a ser negativo.</li>
+<li>El payback <b>no dice si conviene</b>: ignora lo que pasa después de recuperar y (en su versión simple) el valor del dinero en el tiempo. Un proyecto puede recuperar rápido y tener VAN &lt; 0.</li>
+<li>Variante <b>descontada</b>: mismo cálculo con los flujos ya divididos por (1 + r)<sup>t</sup>.</li>
+</ul>
+</div>
+</section>
+
+<!-- ============================================================ 2 -->
+<section class="sec s2">
+<h2>2 · Ingresos</h2>
+
+<h3>2.1 De venta bruta a venta neta</h3>
+<table>
+<tr><th>Paso</th><th>Concepto</th><th>Base de cálculo (por defecto)</th></tr>
+<tr><td class="c">1</td><td><b>Venta bruta</b></td><td>P × Q <b>vendida</b> (sin IVA)</td></tr>
+<tr><td class="c">2</td><td>− Devoluciones</td><td>% sobre la venta bruta</td></tr>
+<tr><td class="c">3</td><td>− Descuentos comerciales</td><td>% sobre (bruta − devoluciones)</td></tr>
+<tr><td class="c">=</td><td><i>Venta neta comercial</i></td><td>Bruta − devoluciones − descuentos</td></tr>
+<tr><td class="c">4</td><td>− Ingresos brutos (IIBB)</td><td>% sobre (bruta − devoluciones − descuentos)</td></tr>
+<tr class="r-iai"><td class="c">=</td><td><b>Venta neta</b></td><td>→ <span class="chip iai">IAI</span></td></tr>
+</table>
+<p><b>El enunciado manda</b>: si dice "descuento del 2% de la venta bruta", va sobre la bruta. Si hay varias regiones o canales con distinto descuento o IIBB, armá una línea por cada uno. Las <b>regalías, comisiones y licencias de uso de marca no restan para llegar a la venta neta</b>: son gastos aparte (<span class="chip eai">EAI</span>), sobre la base que diga el enunciado (si dice solo "sobre la venta" y hay descuentos, escribí un supuesto). Si falta capacidad, no se pone la venta que no podés producir.</p>
+
+<h3>2.2 Precio: markup vs. margen</h3>
+<div class="grid2">
+<table>
+<tr><th></th><th>Markup (sobre el costo)</th><th>Margen (sobre el precio)</th></tr>
+<tr><td>Definición</td><td>% que se agrega <b>al costo</b></td><td>% del <b>precio</b> que es ganancia</td></tr>
+<tr><td>Fórmula</td><td class="fi">P = C × (1 + mk)</td><td class="fi">m = <span class="frac"><span>P − C</span><span>P</span></span> → P = <span class="frac"><span>C</span><span>1 − m</span></span></td></tr>
+<tr><td>Costo 100, 80%</td><td>P = <b>180</b></td><td>P = <b>500</b></td></tr>
+</table>
+<div class="card"><h4>Qué costo usar (C = CTu)</h4>
+<div class="f">CT<sub>u</sub> = CV<sub>u</sub> + <span class="frac"><span>CF de producción</span><span>Q producida</span></span></div>
+<b>Entra</b>: MP, MOD, gastos fabriles, MO indirecta de planta, depreciación de máquinas de planta, empleados que ya estaban (aunque no vayan al flujo). <b>No entra</b>: comisiones y vendedores (S&amp;M), administración (G&amp;A), intereses.
+</div>
+</div>
+<div class="grid3">
+<div class="card"><h4>"Markup de X% sobre el costo"</h4><span class="fi">P = CT<sub>u</sub> × (1 + X)</span></div>
+<div class="card"><h4>"Margen de X%" / "X% de la venta"</h4><span class="fi">P = CT<sub>u</sub> / (1 − X)</span></div>
+<div class="card"><h4>"Markup de X% sobre el valor libro"</h4><span class="fi">P = VL × (1 + X)</span> → si te dan P, <span class="fi">VL = P / (1 + X)</span></div>
+</div>
+<div class="card"><h4>Ejemplo: venta de un activo con markup sobre el valor libro (precio con IVA)</h4>
+<p>"Se venden maquinarias a $4.840.000 (IVA incluido) con un markup del 20% sobre el valor libro."</p>
+<table>
+<tr><th>Paso</th><th>Cálculo</th><th class="n">Resultado</th><th>Fila</th></tr>
+<tr><td>1. Sacar el IVA</td><td>4.840.000 / 1,21</td><td class="n"><b>4.000.000</b></td><td><span class="chip iai">IAI</span> precio de venta</td></tr>
+<tr><td>2. Despejar el VL</td><td>4.000.000 / 1,20</td><td class="n"><b>3.333.333</b></td><td><span class="chip gnd">GND</span> + ajuste</td></tr>
+<tr><td>3. Ganancia gravada</td><td>4.000.000 − 3.333.333</td><td class="n">666.667</td><td>paga IIGG</td></tr>
+</table></div>
+
+<h3>2.3 Elasticidad y proyección de ventas</h3>
+<div class="grid2">
+<div class="card"><h4>Elasticidad precio de la demanda</h4>
+<div class="f">E = <span class="frac"><span>ΔQ / Q<sub>1</sub></span><span>ΔP / P<sub>1</sub></span></span> = <span class="frac"><span>ΔQ%</span><span>ΔP%</span></span></div>
+<p>Despejes útiles:</p>
+<div class="f">Q<sub>2</sub> = Q<sub>1</sub> · (1 + E · ΔP%) &nbsp;&nbsp;·&nbsp;&nbsp; P<sub>2</sub> = P<sub>1</sub> · <span class="fi">(1 + <span class="frac"><span>ΔQ%</span><span>E</span></span>)</span></div>
+<ul>
+<li>E es <b>negativa</b> en una demanda normal: si dan "elasticidad 0,9", usá <b>−0,9</b>. Si el precio baja, la cantidad sube.</li>
+<li>Se trabaja con <b>variaciones porcentuales</b>, no con unidades.</li>
+<li>|E| &gt; 1 → <b>elástica</b> (la cantidad reacciona más que el precio) · |E| &lt; 1 → inelástica.</li>
+<li>Supone que todo lo demás queda fijo.</li>
+</ul></div>
+<div class="card"><h4>Cómo proyectar las ventas</h4>
+<ol>
+<li><b>Cantidad</b>: la que da el enunciado, o mercado × participación, o el año anterior × (1 + crecimiento).</li>
+<li><b>Precio</b>: el dado, con sus aumentos, o el que sale de la elasticidad para la cantidad objetivo.</li>
+<li>Venta bruta = P × Q de cada año (una línea por región/canal) → venta neta.</li>
+<li><b>Tope de capacidad</b>: no podés vender más de lo que producís (o tenés en stock).</li>
+</ol>
+<div class="box warn" style="margin-bottom:0"><span class="tt">Separá lo que no viene del precio</span>
+Si parte del aumento de demanda es por promociones o porque crece el mercado, <b>sacalo</b> de la cuenta: la elasticidad mide <b>solo</b> lo que se mueve por el precio. Si en un período el precio no cambió, ese período no sirve para medirla (ΔP = 0).</div>
+</div>
+</div>
+<div class="card"><h4>Cuando en el mismo año cambian el precio <u>y</u> el mercado</h4>
+<div class="f">E = <span class="frac"><span>(Q<sub>con precio nuevo</sub> − Q<sub>si no cambiaba el precio</sub>) / Q<sub>si no cambiaba el precio</sub></span><span>ΔP / P<sub>1</sub></span></span></div>
+<ul>
+<li><b>Q si no cambiaba el precio</b> = la cantidad del año anterior ajustada <b>solo por el mercado</b>: Q<sub>ant</sub> × (1 + variación del mercado). Es lo que hubieses vendido manteniendo el precio.</li>
+<li><b>Q con precio nuevo</b> = lo que efectivamente vendés (o el objetivo, por ejemplo "mantener las unidades").</li>
+<li>La diferencia entre las dos es lo que se explica <b>por el precio</b>.</li>
+</ul></div>
+
+<h3>2.4 Equilibrio: precio y cantidad</h3>
+<table>
+<tr><th>Tipo</th><th>Condición</th><th>Cómo</th></tr>
+<tr><td><b>Corto plazo</b> (contable)</td><td>Ingresos del año = costos totales del año (UAI = 0)</td><td>Fórmulas de abajo</td></tr>
+<tr><td><b>Largo plazo</b> (económico)</td><td><b>VAN = 0</b></td><td>Buscar objetivo en Excel; a mano solo por tanteo</td></tr>
+</table>
+
+<div class="grid2">
+<div class="card case"><h4>A · Demanda fija (sin elasticidad)</h4>
+<p>El precio y la cantidad son independientes. Cada unidad vendida aporta su <b>margen de contribución</b> a cubrir los fijos.</p>
+<div class="f">MC<sub>u</sub> = P − CV<sub>u</sub></div>
+<p><b>Cantidad de equilibrio</b> (dado P):</p>
+<div class="f big">Q<sub>e</sub> = <span class="frac"><span>CF</span><span>P − CV<sub>u</sub></span></span></div>
+<p><b>Precio de equilibrio</b> (dada Q):</p>
+<div class="f big">P<sub>e</sub> = <span class="frac"><span>CF + CV<sub>u</sub> · Q</span><span>Q</span></span> = CV<sub>u</sub> + <span class="frac"><span>CF</span><span>Q</span></span></div>
+<p><b>Si hay costos que son % de la venta</b> (comisión, IIBB, regalía, descuentos), se descuentan del precio:</p>
+<div class="f">MC<sub>u</sub> = P · (1 − d)(1 − iibb)(1 − c) − CV<sub>u</sub></div>
+<div class="f">P<sub>e</sub> = <span class="frac"><span>CV + CF</span><span>Q · (1 − c)</span></span></div>
+<table class="sym">
+<tr><td>CF</td><td>Costos fijos <b>totales</b> del año (no unitarios). Incluí depreciación y costo de oportunidad; escribí el supuesto</td></tr>
+<tr><td>CV<sub>u</sub></td><td>Costo variable por unidad (con desperdicio)</td></tr>
+<tr><td>CV</td><td>CV<sub>u</sub> × Q: costo variable total</td></tr>
+<tr><td>P</td><td>Precio unitario neto de IVA</td></tr>
+<tr><td>Q</td><td>Unidades que vas a <b>vender</b></td></tr>
+<tr><td>d, iibb, c</td><td>% de descuento, IIBB y comisión/regalía sobre la venta</td></tr>
+</table>
+<p class="small"><b>Intereses: nunca</b> (son financiación). Margen de seguridad = (Q proyectada − Q<sub>e</sub>) / Q proyectada.</p>
+</div>
+
+<div class="card case"><h4>B · Demanda elástica (Q depende de P)</h4>
+<p>Si cambiás el precio, cambia la cantidad que vendés. Primero armás la <b>curva de demanda</b> a partir de un punto conocido y la elasticidad:</p>
+<div class="f">Q(P) = Q<sub>0</sub> · <span class="fi">[1 + E · <span class="frac"><span>P − P<sub>0</sub></span><span>P<sub>0</sub></span></span>]</span></div>
+<table class="sym">
+<tr><td>P<sub>0</sub>, Q<sub>0</sub></td><td>Punto de partida: el precio actual y la cantidad que vendés <b>si no cambiás el precio</b></td></tr>
+<tr><td>E</td><td>Elasticidad, con signo negativo</td></tr>
+<tr><td>P</td><td>El precio nuevo que estás probando</td></tr>
+<tr><td>Q(P)</td><td>Lo que venderías con ese precio</td></tr>
+</table>
+<h4>Pregunta 1 · "¿Con el precio nuevo cubro los costos?"</h4>
+<ol>
+<li>Q(P<sub>nuevo</sub>) con la curva.</li>
+<li>Q<sub>e</sub> = CF / (P<sub>nuevo</sub> − CV<sub>u</sub>).</li>
+<li>Si Q(P<sub>nuevo</sub>) ≥ Q<sub>e</sub> → cubre; la diferencia es el margen de seguridad.</li>
+</ol>
+<h4>Pregunta 2 · "¿Qué precio deja el resultado en cero?"</h4>
+<p>Hay que plantear (P − CV<sub>u</sub>) · Q(P) = CF. Escribiendo la curva como Q(P) = A + B·P:</p>
+<div class="f">B = <span class="frac"><span>E · Q<sub>0</sub></span><span>P<sub>0</sub></span></span> &nbsp;·&nbsp; A = Q<sub>0</sub> · (1 − E)</div>
+<div class="f">B·P² + (A − B·CV<sub>u</sub>)·P − (A·CV<sub>u</sub> + CF) = 0</div>
+<p>Se resuelve con Bhaskara. Da <b>dos precios</b>: entre los dos hay ganancia; fuera de ellos, pérdida (muy barato no cubre el costo unitario, muy caro no vende). Si no hay solución real, ningún precio cubre los fijos. Con P<sub>e</sub> sacás Q<sub>e</sub> = Q(P<sub>e</sub>).</p>
+</div>
+</div>
+</section>
+
+<!-- ============================================================ 3 -->
+<section class="sec s3">
+<h2>3 · Costos</h2>
+
+<h3>3.1 Clasificaciones</h3>
+<div class="grid2">
+<div class="card"><h4>Fijo vs. variable (según el volumen)</h4>
+<table>
+<tr><th></th><th>Variable</th><th>Fijo</th></tr>
+<tr><td>Depende de Q</td><td>Sí: crece con cada unidad</td><td>No: se paga aunque Q = 0</td></tr>
+<tr><td>Ejemplos</td><td>MP, MOD por unidad, insumos, comisiones, regalías, logística por envío</td><td>Alquiler, sueldos de estructura, seguros, mantenimiento, licencias anuales</td></tr>
+<tr><td>En el flujo</td><td>CV<sub>u</sub> × Q vendida</td><td>Total del año (mensual × 12)</td></tr>
+</table>
+<p><b>Unitarios</b>: CV<sub>u</sub> (costo de producir una unidad más) · CF<sub>u</sub> = CF / Q producida · <b>CT<sub>u</sub> = CV<sub>u</sub> + CF<sub>u</sub></b> (todo lo que cuesta una unidad, para el markup).</p>
+</div>
+<div class="card"><h4>Directo vs. indirecto (según el producto)</h4>
+<table>
+<tr><th>Directo</th><th>Indirecto</th></tr>
+<tr><td>Se apropia a cada unidad: MP, MOD, gastos fabriles variables</td><td>No se puede asignar a una unidad: MO indirecta (mantenimiento, gerente de planta), alquiler de planta, depreciación de planta</td></tr>
+</table>
+<p>Para decidir: ¿tiene <b>incumbencia directa</b> sobre la fabricación? El supervisor de la línea suele ser directo; el gerente de planta, indirecto.</p>
+</div>
+</div>
+
+<div class="grid2">
+<div class="card"><h4>Costo del producto</h4>
+<div class="f">Costo del producto = MP + MOD + Gastos fabriles (CIF)</div>
+<ul>
+<li><b>MP</b>: materia prima e insumos, con desperdicio.</li>
+<li><b>MOD</b>: quienes fabrican (operarios, supervisor de línea).</li>
+<li><b>CIF</b>: gastos de <b>planta</b> directos e indirectos: MO indirecta, energía de planta, mantenimiento, depreciación de máquinas de planta.</li>
+</ul>
+<p><b>No es costo del producto</b> (son gastos del período): <b>S&amp;M</b> (comisiones, vendedores, publicidad, logística por defecto), <b>G&amp;A</b> (administración, gerente general), <b>financieros</b> (intereses).</p>
+<p class="small">En el flujo todos son <span class="chip eai">EAI</span>; la clasificación solo importa para el costo del producto, el markup y el equilibrio.</p>
+</div>
+<div class="card"><h4>Mano de obra directa: qué incluye</h4>
+<table>
+<tr><th>Te dan…</th><th>Costo</th></tr>
+<tr><td>Sueldo <b>mensual</b> de operarios</td><td>Sueldo × 13 × (1 + CS) × cantidad</td></tr>
+<tr><td>Sueldo con "CS <b>incluidas</b> en el monto"</td><td>Sueldo × 13 × cantidad (no multiplicar por 1 + CS)</td></tr>
+<tr><td>MOD <b>por unidad</b> o por hora</td><td>Ya incluye todo: <b>no</b> sumar CS ni SAC</td></tr>
+</table>
+<p><b>No es MOD</b>: mantenimiento, gerente de planta (MO indirecta), vendedores (S&amp;M), administración (G&amp;A), consultores externos.</p>
+</div>
+</div>
+
+<h3>3.2 Siempre sobre lo vendido · desperdicio · stock</h3>
+<div class="grid3">
+<div class="card"><h4>Vendido vs. producido</h4>
+<ul>
+<li><b>Flujo de fondos</b>: CV<sub>u</sub> × unidades <b>vendidas</b> (CMV, criterio de lo devengado).</li>
+<li><b>Working Capital</b>: CV<sub>u</sub> × unidades <b>producidas</b>.</li>
+<li><b>Fijos</b>: iguales, se produzca lo que se produzca.</li>
+</ul></div>
+<div class="card"><h4>Desperdicio (scrap)</h4>
+<p>Para que queden q unidades útiles con un desperdicio d, se compra de más:</p>
+<div class="f">q<sub>comprada</sub> = <span class="frac"><span>q<sub>necesaria</sub></span><span>1 − d</span></span></div>
+<p class="small">No es q × (1 + d). El desperdicio es costo del producto (va en el CV<sub>u</sub>).</p></div>
+<div class="card"><h4>Stock y obsolescencia</h4>
+<ul>
+<li>"Política de stock de 12% adicional" <b>no</b> es desperdicio: es inventario → va al <b>WC</b>.</li>
+<li>Lo que se vence es <b>obsolescencia</b>: <span class="chip eai">EAI</span> valuado <b>a costo</b>. Lo esperado es planificar para no tirar nada.</li>
+</ul></div>
+</div>
+
+<h3>3.3 Economía de escala</h3>
+<div class="grid2">
+<div class="card"><h4>Concepto</h4>
+<div class="f">CF<sub>u</sub> = <span class="frac"><span>CF<sub>total</sub></span><span>Q</span></span> &nbsp;&nbsp;·&nbsp;&nbsp; CT<sub>u</sub> = CV<sub>u</sub> + <span class="frac"><span>CF<sub>total</sub></span><span>Q</span></span></div>
+<p>El costo fijo total no cambia con Q, así que <b>a más unidades, menor costo fijo por unidad</b>. El CV<sub>u</sub> queda igual, el CT<sub>u</sub> baja y, con el mismo precio, el margen por unidad sube. Por eso los años de poca demanda son menos rentables.</p>
+<ul>
+<li>En el <b>flujo</b> el CF va siempre por su total anual: no se divide ni se escala.</li>
+<li>El CF<sub>u</sub> solo se usa para precio, markup y equilibrio.</li>
+</ul></div>
+<div class="card"><h4>Cuando el mercado también se mueve</h4>
+<ul>
+<li><b>Proyectá Q desde el mercado</b>: Q<sub>t</sub> = mercado<sub>t</sub> × participación. Si el mercado crece, Q crece y el CF<sub>u</sub> baja; si cae, el CF<sub>u</sub> sube aunque no cambie nada adentro.</li>
+<li>El costo de cada unidad (CV<sub>u</sub>) no depende del mercado; el CF<sub>u</sub> sí.</li>
+<li>Si además cambia el precio, separá los efectos: cuánto de la variación de Q es por mercado y cuánto por precio (elasticidad, 2.3).</li>
+<li><b>Límite</b>: los fijos son fijos dentro de la capacidad instalada. Si la demanda la supera, hay que invertir (otra máquina) y el CF da un salto.</li>
+</ul></div>
+</div>
+
+<h3>3.4 Sueldos</h3>
+<div class="grid2">
+<div class="card"><h4>Fórmulas</h4>
+<p><b>Empleado en relación de dependencia</b>:</p>
+<div class="f">Costo anual = Sueldo bruto mensual × 13 × (1 + CS) × cantidad</div>
+<ul>
+<li><b>13</b> = 12 sueldos + SAC (aguinaldo). El SAC también paga CS.</li>
+<li>Si separás sueldo y CS en dos líneas, las dos van × 13 y × cantidad.</li>
+<li>Leé si dice CS "adicional" (multiplicás) o "incluido en el monto" (no).</li>
+</ul>
+<p><b>Consultor / monotributista</b>:</p>
+<div class="f">Costo anual = Honorarios mensuales × 12</div>
+<p><b>Working Capital (prorrateo mensual del SAC)</b>:</p>
+<div class="f">Sueldo mensual en el WC = Sueldo × <span class="frac"><span>13</span><span>12</span></span> × (1 + CS)</div>
+<p class="small">Sin picos en junio y diciembre. Los sueldos se pagan <b>a mes vencido</b>, aunque digan que los fijos se pagan a 60 días.</p>
+</div>
+<div class="card"><h4>¿Lleva cargas sociales?</h4>
+<table>
+<tr><th>Concepto</th><th class="c">CS</th><th class="c">SAC</th></tr>
+<tr><td>Sueldo de empleado</td><td class="c">✅</td><td class="c">✅</td></tr>
+<tr><td>Comisión de venta (remunerativa)</td><td class="c">✅</td><td class="c">❌</td></tr>
+<tr><td>Comisión "no remunerativa"</td><td class="c">❌</td><td class="c">❌</td></tr>
+<tr><td>Honorarios de consultor / monotributista</td><td class="c">❌</td><td class="c">❌</td></tr>
+<tr><td>MOD dada por unidad u hora</td><td class="c" colspan="2">ya incluida</td></tr>
+<tr><td>Indemnización</td><td class="c" colspan="2">según enunciado ("sin CS")</td></tr>
+<tr><td>Ahorro por despido</td><td class="c">✅</td><td class="c">✅ (costo completo)</td></tr>
+</table>
+<div class="box key" style="margin-bottom:0"><span class="tt">Siempre sueldo bruto</span>El bruto es lo que figura en el recibo. El neto (en mano) es el bruto menos los <b>aportes</b> del empleado (~17%), que la empresa retiene y deposita igual. Las <b>contribuciones</b> (CS) van encima del bruto.</div>
+</div>
+</div>
+
+<div class="grid3">
+<div class="card"><h4>Empleados que ya están</h4>
+<ul>
+<li>Se asignan al proyecto y cobran lo mismo → <b>no van</b>.</li>
+<li>Hacen horas extra o hay que reemplazarlos → solo lo <b>incremental</b>.</li>
+<li>Para el costo del producto / markup → <b>sí</b> se incluyen.</li>
+</ul></div>
+<div class="card"><h4>Consultores y monotributistas</h4>
+<ul>
+<li>Honorarios × 12: sin SAC, sin CS, <b>sin indemnización</b>.</li>
+<li>Si se prescinde de ellos, igual hay <b>ahorro</b> (honorarios × 12).</li>
+<li>Si pasó de monotributista a planta: se indemniza el período en planta.</li>
+</ul></div>
+<div class="card"><h4>Indemnizaciones</h4>
+<ul>
+<li><span class="chip eai">EAI</span> en el año en que se paga (al inicio → año 0, con su IIGG en el año 0).</li>
+<li>Se calcula <b>como dice el enunciado</b> (ej.: 1 sueldo bruto por año de antigüedad). Por defecto, sobre el mayor sueldo, sin SAC.</li>
+<li>Solo en empresas en marcha. <b>No</b> entra al WC.</li>
+</ul></div>
+</div>
+<div class="box ok"><span class="tt">Ahorros por despidos o puestos eliminados</span>
+Lo que se deja de pagar es <span class="chip iai">IAI</span> todos los años del horizonte, calculado con el <b>costo completo</b> (sueldo × 13 × (1 + CS), o honorarios × 12). Si el despido es a mitad de año, proporcioná (ej. desde marzo: 10/12). <b>No entra al Working Capital</b>: no es un cobro de la operación, es un pago que dejó de existir (el WC mide lo que hace falta para operar, y ese gasto ya no se opera).</div>
+
+<h3>3.5 IVA</h3>
+<div class="grid2">
+<div class="card"><h4>Regla: todo sin IVA</h4>
+<ul>
+<li>El IVA es un <b>pasamanos</b> (débito − crédito fiscal): no es ganancia ni pérdida → <b>no va al flujo</b>.</li>
+<li>"IVA incluido" → dividí por <b>1,21</b> (o <b>1,105</b> si la alícuota es 10,5%).</li>
+<li>Si no dice nada → el importe ya es neto.</li>
+<li>Inversiones, precios, costos, venta de activos, base del préstamo: <b>todo sin IVA</b>.</li>
+</ul></div>
+<div class="card"><h4>"Lo pagás y lo recuperás"</h4>
+<table>
+<tr><th>Situación</th><th>Tratamiento</th></tr>
+<tr><td>Pagás IVA y lo recuperás <b>en el mismo período</b> (lo normal)</td><td>No va: se netea a cero</td></tr>
+<tr><td>Pagás IVA de inversiones hoy y el <b>crédito fiscal</b> se recupera en cuotas a lo largo de años (te dan el calendario)</td><td><b>Sí va</b>: <span class="chip enai">ENAI</span> en el año del pago (alícuota × inversiones) y <span class="chip inai">INAI</span> en cada año del recupero</td></tr>
+</table>
+<p class="small">Base: <b>solo lo que se capitaliza</b> (las inversiones). Los gastos (capacitación) no entran. Abajo de la línea: no es gasto, no deprecia, no paga IIGG. Escribí el supuesto: "se incluye porque el recupero se difiere".</p></div>
+</div>
+</section>
+
+<!-- ============================================================ 4 -->
+<section class="sec s4">
+<h2>4 · Inversiones</h2>
+
+<h3>4.1 Qué es una inversión</h3>
+<div class="grid2">
+<div class="card"><h4>Definición</h4>
+<p>Un desembolso que crea un <b>activo que se usa varios años</b>. Va en <span class="chip enai">ENAI</span> (por el total, sin IVA) en el año en que se paga y su costo pasa a resultados de a poco, vía <b>depreciación</b> (<span class="chip gnd">GND</span>).</p>
+<h4>Terminología</h4>
+<table>
+<tr><td><b>Capitalizar / activar</b></td><td>Registrar un costo como <b>activo</b> (ENAI + depreciación) en vez de gasto del ejercicio (EAI)</td></tr>
+<tr><td><b>Gasto del ejercicio</b></td><td>EAI: todo el impuesto se ahorra en ese año</td></tr>
+<tr><td><b>Valor de origen (VO)</b></td><td>Precio de compra sin IVA</td></tr>
+<tr><td><b>Valor amortizable</b></td><td>VO + transporte + instalación</td></tr>
+<tr><td><b>Depreciar / amortizar</b></td><td>Repartir el valor amortizable en la vida útil</td></tr>
+<tr><td><b>Desactivar / dar de baja</b></td><td>Sacar el activo de los libros (por su VL)</td></tr>
+<tr><td><b>CAPEX / OPEX</b></td><td>Inversión de capital / gasto operativo</td></tr>
+</table>
+<p class="small">No confundir con "tasa <b>capitalizable</b>", que habla de intereses.</p>
+</div>
+<div class="card"><h4>¿Inversión o EAI? (trampas)</h4>
+<table>
+<tr><th>Concepto</th><th>Va como</th></tr>
+<tr><td>Máquina, equipo, vehículo, desarrollo de software</td><td><span class="chip enai">Inversión</span></td></tr>
+<tr><td>Licencia comprada "para siempre"</td><td><span class="chip enai">Inversión</span></td></tr>
+<tr><td>Instalación, migración de datos, implementación, consultoría de implementación</td><td><span class="chip enai">Se capitaliza</span> con el activo</td></tr>
+<tr><td>Campaña de lanzamiento única que posiciona el producto · down payment de una licencia</td><td>Puede activarse</td></tr>
+<tr><td>Licencia / suscripción periódica · licencia de marca anual</td><td><span class="chip eai">EAI</span> en el año en que <b>se paga</b></td></tr>
+<tr><td><b>Capacitación</b>, aunque se pague por adelantado</td><td><span class="chip eai">EAI</span> en el año en que se paga</td></tr>
+<tr><td>Mantenimiento anual, royalty o know-how anual, consultoría puntual</td><td><span class="chip eai">EAI</span></td></tr>
+<tr><td>"Inversión en marketing del X% de la venta", "invertir en nuestra gente"</td><td><span class="chip eai">EAI</span> aunque diga "inversión"</td></tr>
+<tr><td>Capital de trabajo</td><td><span class="chip enai">ENAI</span>, no se deprecia</td></tr>
+</table></div>
+</div>
+
+<h3>4.2 Base amortizable, instalación y depreciación</h3>
+<div class="grid2">
+<div class="card">
+<div class="f">Valor amortizable = Precio sin IVA + Transporte + Instalación / puesta a punto</div>
+<div class="f">Depreciación anual = <span class="frac"><span>Valor amortizable</span><span>Vida útil</span></span></div>
+<ul>
+<li>Se deprecia el <b>100%</b> (residual contable 0). El valor de venta va aparte, como IAI.</li>
+<li>Arranca el <b>año siguiente</b> a la compra.</li>
+<li>Vida útil <b>impositiva</b> si te dan impositiva y técnica (la técnica solo dice que sigue andando y tiene valor de venta).</li>
+<li><b>Terreno</b>: no deprecia; su VL es siempre el valor de compra.</li>
+<li>Vida útil mayor que el horizonte → al final queda VL.</li>
+</ul></div>
+<div class="card"><h4>Instalación y desinstalación</h4>
+<table>
+<tr><th>Concepto</th><th>¿Base amortizable?</th></tr>
+<tr><td>Instalación, transporte, puesta a punto</td><td>✅ Sí</td></tr>
+<tr><td>Migración / implementación (software)</td><td>✅ Sí</td></tr>
+<tr><td><b>Desinstalación</b></td><td>❌ No → <span class="chip eai">EAI</span> en el <b>último año</b>, cuando se desinstala</td></tr>
+<tr><td>Desinstalación que se paga por adelantado</td><td><span class="chip eai">EAI</span> en el año en que se paga (o activarla, aclarándolo)</td></tr>
+<tr><td>Desinstalación como "% del valor de rezago"</td><td>% × valor de <b>venta</b> (rezago = reventa)</td></tr>
+</table>
+<h4>Base del préstamo</h4>
+<ul>
+<li><b>Lo que diga el enunciado</b> ("75% del valor de compra", "80% de la inversión", "también el WC").</li>
+<li>"Activo fijo" = máquina + instalación.</li>
+<li>Siempre <b>sin IVA</b>. La inversión va igual por el total.</li>
+</ul></div>
+</div>
+
+<h3>4.3 Valor libro, valor residual y venta de activos</h3>
+<div class="grid2">
+<div class="card"><h4>Diferencias</h4>
+<table>
+<tr><th>Valor</th><th>Qué es</th><th>Fila</th></tr>
+<tr><td><b>Valor libro (VL)</b></td><td>Valor contable: VO + instalación − depreciación acumulada</td><td><span class="chip gnd">GND</span> + ajuste</td></tr>
+<tr><td><b>Valor residual = reventa = rezago = salvamento</b></td><td>Lo que <b>te pagan</b> al venderlo (mercado). Sinónimos</td><td><span class="chip iai">IAI</span></td></tr>
+</table>
+<div class="f">VL = VO + Instalación − Depreciación acumulada</div>
+<ul>
+<li>El <b>precio de venta</b> se calcula sobre el <b>VO del activo solo</b> (sin instalación): "vale el 30% del valor de origen".</li>
+<li>El <b>VL</b> sí incluye la instalación (se depreció).</li>
+<li>Solo coinciden si se vende justo por su VL.</li>
+</ul></div>
+<div class="card"><h4>Mecánica: tres líneas</h4>
+<table>
+<tr><td><span class="chip iai">IAI</span></td><td>Precio de venta (sin IVA)</td><td class="c">+</td></tr>
+<tr><td><span class="chip gnd">GND</span></td><td>Valor libro</td><td class="c">−</td></tr>
+<tr><td>Ajuste</td><td>Valor libro</td><td class="c">+</td></tr>
+</table>
+<p>El impuesto se paga solo por <b>venta − VL</b>. Si VL &gt; venta, la pérdida ahorra impuesto.</p>
+<div class="box warn" style="margin-bottom:0"><span class="tt">Si no te dicen que se vende → venta = 0</span>
+Igual se <b>da de baja por su VL al final</b> del horizonte (GND + ajuste): escudo fiscal sin ingreso. Todo activo termina vendido o dado de baja en el último año.</div>
+</div>
+</div>
+
+<div class="card"><h4>Te dan el valor de venta para otro año → interpolar</h4>
+<div class="grid2">
+<div>
+<p>Lineal entre el valor de compra (año 0) y el valor conocido en el año N:</p>
+<div class="f big">V<sub>k</sub> = VO − (VO − V<sub>N</sub>) · <span class="frac"><span>k</span><span>N</span></span></div>
+<p>Si k = N/2 es el <b>promedio simple</b>:</p>
+<div class="f">V<sub>N/2</sub> = <span class="frac"><span>VO + V<sub>N</sub></span><span>2</span></span></div>
+</div>
+<table class="sym">
+<tr><td>VO</td><td>Valor de compra del activo (sin instalación)</td></tr>
+<tr><td>V<sub>N</sub></td><td>Valor de venta que da el enunciado para el año N (ej. "30% del VO en el año 10")</td></tr>
+<tr><td>k</td><td>Años de <b>vida</b> que tiene el activo cuando lo vendés (si se compró en la columna 3 y se vende en la 5, k = 2)</td></tr>
+<tr><td>V<sub>k</sub></td><td>Valor de venta a usar (IAI)</td></tr>
+</table>
+</div>
+<p class="small"><b>Control</b>: el valor en el año 5 no puede ser menor que el del año 10. No traigas el valor del año 10 a valor presente.</p>
+</div>
+
+<h3>4.4 Reinversiones y desinversiones</h3>
+<div class="grid2">
+<div class="card"><h4>Reinversión: comprar durante el proyecto</h4>
+<table>
+<tr><td>Fila</td><td><span class="chip enai">ENAI</span> en la columna de la compra</td></tr>
+<tr><td>Timing</td><td>"A comienzo del año N" → columna N−1</td></tr>
+<tr><td>Valor amortizable</td><td>Precio + instalación, como cualquier inversión</td></tr>
+<tr><td>Depreciación</td><td>Desde el año siguiente, con <b>su</b> vida útil</td></tr>
+<tr><td>Al final</td><td>Se vende si te dan valor; si no, baja por su VL</td></tr>
+<tr><td>Financiación</td><td>"Con capital propio" → no entra en el préstamo</td></tr>
+</table>
+<p><b>Comprar lo más tarde posible</b>: una inversión que se patea hacia adelante se descuenta más y mejora el VAN.</p></div>
+<div class="card"><h4>Desinversión: sacar un activo (o parte) del proyecto</h4>
+<p>Desactivar <b>≠</b> vender. Se deja de depreciar esa parte y se da de baja su VL.</p>
+<table>
+<tr><th>El enunciado…</th><th>Tratamiento</th></tr>
+<tr><td><b>Da un precio de venta</b></td><td><span class="chip iai">IAI</span> precio + <span class="chip gnd">GND</span> VL de esa parte + ajuste, en ese año</td></tr>
+<tr><td><b>No da precio</b></td><td>No hay ingreso. Solo VL de esa parte como <span class="chip gnd">GND</span> + ajuste (pérdida con escudo)</td></tr>
+<tr><td>Dice que se vende <b>"al final con el resto"</b></td><td>Deja de depreciarse ahora; venta y baja junto con el resto en el último año</td></tr>
+</table></div>
+</div>
+<div class="box key"><span class="tt">Técnica: partir la depreciación desde el año 1</span>
+Si se va a desinvertir un X% de un activo, armá <b>dos líneas</b> de depreciación desde el principio: X% y (1 − X)%. La del X% se corta en el año de la desinversión y su VL = X% × valor amortizable − depreciación acumulada de esa parte. <b>Control</b>: depreciaciones + VL dados de baja tienen que sumar el valor amortizable total.</div>
+
+<div class="grid2">
+<div class="card"><h4>Inventario que se vence</h4>
+<p>No se produce de más para tirar: se planifica para que <b>nada quede en stock más tiempo que su vencimiento</b>. Lo que se vence es obsolescencia (EAI a costo), una ineficiencia. El vencimiento limita cuánto podés stockear.</p></div>
+<div class="card"><h4>Falta capacidad: ¿máquina o stock?</h4>
+<div class="f">Stock final = Stock inicial + Producción − Venta</div>
+<ul>
+<li>Si el producto no vence (o vence después de venderse), producí de más en los años con capacidad ociosa y <b>bancá con stock lo máximo posible</b>. La máquina se compra recién cuando el stock no alcanza.</li>
+<li>El extra se produce <b>lo más tarde posible</b> (en los años más cercanos al pico).</li>
+<li>Comprar toda la capacidad en el año 0 es lo peor.</li>
+<li>Con stock: venta y CV del flujo sobre lo vendido; WC sobre lo producido.</li>
+</ul></div>
+</div>
+</section>
+
+<!-- ============================================================ 5 -->
+<section class="sec s5">
+<h2>5 · Working Capital</h2>
+<p>Plata que hay que poner para que <b>el negocio gire</b> hasta que lo que cobrás alcanza para pagar lo que gastás. Es una inversión: <span class="chip enai">ENAI</span>, no se deprecia y se recupera al final (<span class="chip inai">INAI</span>). Se calcula sobre el flujo puro.</p>
+
+<div class="grid2">
+<div class="box ok"><span class="tt">✅ Entra: todo lo que sale o entra de la caja para OPERAR el negocio, mes a mes</span>
+<ul>
+<li>Cobranza de la venta (venta neta, ya sin IIBB)</li>
+<li>Costos variables: MP, MOD, insumos (sobre lo <b>producido</b>)</li>
+<li>Costos fijos de todas las áreas (planta, administración, marketing)</li>
+<li>Sueldos con SAC prorrateado (× 13/12) y CS</li>
+<li>Comisiones, regalías, gastos comerciales</li>
+<li>Stock inicial (a costo) y pagos adelantados</li>
+</ul></div>
+<div class="box bad"><span class="tt">❌ No entra: lo que no es la operación del día a día (financiación, contable, inversión o un pago único)</span>
+<ul>
+<li>Préstamo, intereses, amortización de capital</li>
+<li>Depreciaciones y valores libro</li>
+<li>Inversiones y venta de activos</li>
+<li>Ahorros por despidos</li>
+<li>Indemnizaciones</li>
+<li>Costo de oportunidad (no se paga)</li>
+<li>Pagos del año 0 (licencia o capacitación pagadas al inicio)</li>
+</ul></div>
+</div>
+
+<h3>5.1 Plazos: en qué mes va cada cosa</h3>
+<div class="grid2">
+<table>
+<tr><th>Plazo</th><th>Significa</th><th>Se cobra/paga en</th></tr>
+<tr><td><b>Contado</b></td><td>Pago en mano, en el momento</td><td>El <b>mismo mes</b> de la operación (+0)</td></tr>
+<tr><td><b>A 30 días</b></td><td>Un mes después</td><td>Mes siguiente (+1)</td></tr>
+<tr><td><b>A 60 días</b></td><td>Dos meses después</td><td>+2</td></tr>
+<tr><td><b>A 90 días</b></td><td>Tres meses después</td><td>+3</td></tr>
+<tr><td><b>Mes vencido</b></td><td>Se paga terminado el mes trabajado (sueldos)</td><td>Mes siguiente (+1)</td></tr>
+<tr><td><b>Por adelantado</b></td><td>Antes de usarlo (stock inicial, marketing)</td><td>Mes anterior (−1): el mes 0 si es para el mes 1</td></tr>
+</table>
+<div class="card"><h4>Base de los costos</h4>
+<ul>
+<li>Costos variables sobre lo <b>producido</b> (si producís más de lo que vendés, el stock inmoviliza plata).</li>
+<li>Ventas sobre lo vendido.</li>
+<li>Sueldos siempre a mes vencido, aunque digan "fijos a 60".</li>
+<li>IIBB a 30 días: simplificá trabajando con la venta neta.</li>
+</ul>
+<h4>Minimizar el WC</h4>
+Cobrar antes (más contado), pagar más tarde, producir lo justo.</div>
+</div>
+
+<h3>5.2 Métodos</h3>
+<div class="grid2">
+<div class="card"><h4>A · Déficit acumulado máximo (te dan plazos de cobro y pago)</h4>
+<div class="f">Saldo<sub>m</sub> = Cobros<sub>m</sub> − Pagos<sub>m</sub> &nbsp;·&nbsp; Acum<sub>m</sub> = Acum<sub>m−1</sub> + Saldo<sub>m</sub></div>
+<div class="f big">WC<sub>1</sub> = | mínimo de Acum<sub>m</sub> |</div>
+<ol>
+<li>Abrí el año 1 en 12 meses (venta anual / 12 si no hay estacionalidad).</li>
+<li>Cada cobro y pago en su mes según el plazo.</li>
+<li>Saldo y acumulado mes a mes.</li>
+<li>WC = el acumulado <b>más negativo</b> de los 12 meses (no cortes cuando da positivo un mes).</li>
+</ol>
+<p class="small">Si el acumulado nunca es negativo → WC = 0.</p></div>
+<div class="card"><h4>B · Meses de costo</h4>
+<div class="f">WC = Costo anual considerado × <span class="frac"><span>meses</span><span>12</span></span></div>
+<p>"Se estima en X meses de costo variable" → el costo que diga (CV, CV + sueldos…). Si dice "un 20% más que…", multiplicá por 1,2.</p>
+<h4>C · Monto dado</h4>
+<p>"Requiere una inversión en WC de $X" → ENAI en el año 0.</p>
+<h4>D · Por días de rotación</h4>
+<div class="f">WC = <span class="frac"><span>Ventas</span><span>360</span></span>·d<sub>cobro</sub> + <span class="frac"><span>Costo</span><span>360</span></span>·d<sub>inventario</sub> − <span class="frac"><span>Compras</span><span>360</span></span>·d<sub>pago</sub></div>
+<p class="small">Si cambian los días, ΔWC = Δdías × importe diario. Menos días de cobro o de inventario → libera WC.</p></div>
+</div>
+
+<h3>5.3 Variaciones y recupero</h3>
+<div class="grid2">
+<div class="card">
+<div class="f">WC<sub>t</sub> = WC<sub>1</sub> × <span class="frac"><span>Q<sub>t</sub></span><span>Q<sub>1</sub></span></span> &nbsp;&nbsp;·&nbsp;&nbsp; ΔWC<sub>t</sub> = WC<sub>t</sub> − WC<sub>t−1</sub></div>
+<table class="sym">
+<tr><td>WC<sub>1</sub></td><td>WC del año 1 (por cualquier método)</td></tr>
+<tr><td>Q<sub>t</sub></td><td>Unidades del año t (las <b>producidas</b> si hay stock)</td></tr>
+<tr><td>ΔWC<sub>t</sub></td><td>Lo que hay que agregar (o se libera) para el año t</td></tr>
+</table>
+<ul>
+<li><b>Timing</b>: el WC del año t se pone en el año <b>t − 1</b>. WC<sub>1</sub> va en el año 0; en el último año no se invierte nada.</li>
+<li>Si Q baja, ΔWC es positivo: <b>recupero parcial</b> (INAI).</li>
+<li><b>Recupero final</b> = todo lo acumulado (el último WC) → INAI en el último año.</li>
+<li>Con stock: regla de tres sobre lo producido, o mirando si el stock ya cubre la suba (las dos se aceptan, aclarando cuál).</li>
+</ul></div>
+<div class="card"><h4>Recupero parcial (ej. "se recupera el 70%")</h4>
+<p>Se trata como la <b>venta de un activo</b>: se da de baja el 100% del WC (su "valor libro") y se cobra el 70%. La pérdida del 30% ahorra impuesto.</p>
+<table>
+<tr><td><span class="chip iai">IAI</span></td><td>70% del WC acumulado</td></tr>
+<tr><td><span class="chip gnd">GND</span></td><td>100% del WC acumulado</td></tr>
+<tr><td>Ajuste</td><td>+100% del WC acumulado</td></tr>
+</table>
+<div class="f">Recupero neto = WC · r + WC · (1 − r) · T</div>
+<p class="small">r = % que se recupera; T = tasa de IIGG. Con WC = 100, r = 70%, T = 35%: 70 + 10,5 = 80,5.</p></div>
+</div>
+</section>
+
+<!-- ============================================================ 6 -->
+<section class="sec s6">
+<h2>6 · Financiación</h2>
+
+<h3>6.1 El préstamo en el flujo</h3>
+<div class="grid2">
+<table>
+<tr><th>Concepto</th><th>Fila</th><th>Por qué</th></tr>
+<tr><td>Préstamo recibido</td><td><span class="chip inai">INAI</span> año 0 (o el que diga)</td><td>Permutativo, no es ganancia</td></tr>
+<tr><td>Intereses</td><td><span class="chip eai">EAI</span></td><td>Son gasto → escudo fiscal</td></tr>
+<tr><td>Amortización de capital</td><td><span class="chip enai">ENAI</span></td><td>Devolver no es gasto</td></tr>
+<tr><td>Cuota entera</td><td>❌ Nunca</td><td>Perdés el escudo de los intereses</td></tr>
+</table>
+<table>
+<tr><th></th><th>Flujo puro</th><th>Flujo del accionista</th></tr>
+<tr><td>Inversión</td><td>Total</td><td>Total (igual)</td></tr>
+<tr><td>Préstamo, intereses, capital</td><td>—</td><td>Sí</td></tr>
+<tr><td>Tasa de descuento</td><td>WACC</td><td>WACC (criterio de la cátedra)</td></tr>
+<tr><td>Responde</td><td>¿El proyecto agrega valor?</td><td>¿El préstamo le conviene al accionista?</td></tr>
+</table>
+</div>
+<p class="small">Se mira primero el puro: si el VAN solo da positivo por el préstamo, es una decisión de financiamiento, no de inversión. Si hay deuda, se entrega el flujo del accionista. La plata que pone el accionista es el flujo neto del año 0.</p>
+
+<h3>6.2 Los tres sistemas: cómo sale cada columna</h3>
+<p>Se arma <b>fila por fila</b>, siempre en este orden. P = préstamo, i = TEA del préstamo, n = cantidad de cuotas.</p>
+<table>
+<tr><th style="width:15%">Columna</th><th>Francés</th><th>Alemán</th><th>Americano</th></tr>
+<tr><td><b>Saldo inicial</b> (capital adeudado)</td><td colspan="3">Año 1 = P. Después = saldo final del año anterior</td></tr>
+<tr><td><b>Interés</b></td><td colspan="3">Saldo inicial × i (en todos los sistemas, y también en gracia)</td></tr>
+<tr><td><b>Cuota</b></td><td><b>Constante</b>: <span class="fi">C = P · <span class="frac"><span>i (1 + i)<sup>n</sup></span><span>(1 + i)<sup>n</sup> − 1</span></span></span><br><span class="small">Excel: =PAGO</span></td><td>Amortización + interés</td><td>Solo el interés; la última: P + interés</td></tr>
+<tr><td><b>Amortización</b> (capital)</td><td>Cuota − interés<br><span class="small">A<sub>t</sub> = A<sub>1</sub> · (1 + i)<sup>t−1</sup></span></td><td><b>Constante</b>: P / n</td><td>0 hasta el último año, donde es P</td></tr>
+<tr><td><b>Saldo final</b></td><td colspan="3">Saldo inicial − amortización (el interés no lo toca). Control: el último da 0 y las amortizaciones suman P</td></tr>
+<tr style="background:var(--soft)"><td><b>Cuota</b></td><td>= constante</td><td>↓ decrece</td><td>= constante y salto al final</td></tr>
+<tr style="background:var(--soft)"><td><b>Interés</b></td><td>↓ decrece (lento)</td><td>↓ decrece (rápido)</td><td>= constante (P · i)</td></tr>
+<tr style="background:var(--soft)"><td><b>Amortización</b></td><td>↑ crece</td><td>= constante</td><td>0 … todo al final</td></tr>
+<tr style="background:var(--soft)"><td><b>Intereses totales</b></td><td>Intermedios</td><td>Los menores</td><td>Los mayores</td></tr>
+</table>
+<div class="card"><h4>Criterios de elección</h4>
+<table>
+<tr><th>Si el objetivo es…</th><th>Sistema</th><th>Por qué</th></tr>
+<tr><td>Pagar <b>menos intereses</b> / cancelar capital antes</td><td><b>Alemán</b></td><td>Devuelve más capital al principio → el saldo y el interés bajan más rápido</td></tr>
+<tr><td>Pagar <b>menos IIGG al principio</b> / bajar la base imponible a valor actual</td><td><b>Francés</b> (o americano)</td><td>Más interés en los primeros años → más deducción temprana</td></tr>
+<tr><td>Cuota previsible</td><td>Francés</td><td>Cuota constante</td></tr>
+<tr><td>Aliviar la caja mientras el proyecto madura</td><td>Americano</td><td>El capital se devuelve al final (más interés total y más riesgo al vencimiento)</td></tr>
+</table>
+<p class="small">El interés del año 1 es igual en todos (P × i): la diferencia aparece desde el año 2.</p></div>
+
+<h3>6.3 Casos borde</h3>
+<div class="grid2">
+<div class="card"><h4>Años de gracia</h4>
+<table>
+<tr><th>Tipo</th><th>Durante la gracia</th><th>Después</th></tr>
+<tr><td><b>De capital</b> (el normal)</td><td>Se pagan <b>intereses</b> sobre el saldo completo (P × i). No se amortiza</td><td>El capital se devuelve en los años que quedan</td></tr>
+<tr><td><b>Total con intereses capitalizados</b> ("se suman al capital")</td><td>Nada en el flujo. El saldo crece: <span class="fi">P · (1 + i)<sup>g</sup></span></td><td>Cuota sobre el saldo capitalizado</td></tr>
+<tr><td><b>Total sin interés</b> (solo si lo dice)</td><td>Año en blanco</td><td>Préstamo normal en los años que quedan</td></tr>
+</table>
+<div class="f">n<sub>cuotas</sub> = Plazo total − Años de gracia</div>
+<ul>
+<li>Alemán: amortización = P / n<sub>cuotas</sub> (no P / plazo).</li>
+<li>Francés: fórmula de la cuota con n = n<sub>cuotas</sub> sobre el saldo después de la gracia.</li>
+<li>Es como pagar g años de interés y después arrancar un préstamo nuevo de n<sub>cuotas</sub> años.</li>
+</ul></div>
+<div class="card"><h4>Préstamo más largo que el proyecto</h4>
+<p>Todo lo que empieza en el proyecto termina en el proyecto. En el <b>último año</b> del horizonte:</p>
+<ul>
+<li>Interés de ese año (<span class="chip eai">EAI</span>) y amortización de ese año (<span class="chip enai">ENAI</span>).</li>
+<li><b>Más</b> una línea <span class="chip enai">ENAI</span> "cancelación de la deuda" por el <b>capital pendiente</b> (saldo final).</li>
+<li><b>No</b> se suman intereses futuros: no se devengaron.</li>
+</ul>
+<h4>Otros</h4>
+<ul>
+<li>Préstamo no reembolsable → INAI, sin intereses ni amortización.</li>
+<li>Varios préstamos → una tabla por préstamo.</li>
+<li>Préstamo que llega en otro año → INAI en ese año; intereses desde el siguiente.</li>
+<li>La tasa del préstamo se pasa a <b>TEA</b> (las cuotas son anuales).</li>
+</ul></div>
+</div>
+
+<h3>6.4 Apalancamiento financiero</h3>
+<div class="grid2">
+<div class="card"><h4>Qué es</h4>
+<p>Usar deuda para financiar el proyecto y que eso <b>aumente el valor para el accionista</b>. Hay apalancamiento si la deuda cuesta menos que lo que exigen los que financian la empresa (WACC), contando el ahorro de impuesto de los intereses.</p>
+<div class="f">ΔVAN = VAN<sub>accionista</sub> − VAN<sub>puro</sub></div>
+<table>
+<tr><td>ΔVAN &gt; 0</td><td>Apalanca: el préstamo suma valor</td></tr>
+<tr><td>ΔVAN &lt; 0</td><td>No apalanca: mejor con capital propio</td></tr>
+<tr><td>ΔVAN = 0</td><td>Indiferente</td></tr>
+</table>
+<h4>Medirlo sin armar dos flujos</h4>
+<p>La diferencia entre los dos VAN son solo los flujos del préstamo, después de impuestos:</p>
+<div class="f">ΔVAN = P − <span class="fi">∑<sub>t</sub> <span class="frac"><span>I<sub>t</sub> · (1 − T) + A<sub>t</sub></span><span>(1 + WACC)<sup>t</sup></span></span></span></div>
+<p class="small">P = préstamo recibido; I<sub>t</sub> = interés; A<sub>t</sub> = amortización (y cancelación); T = IIGG. Vale si la empresa paga impuestos todos los años.</p></div>
+<div class="card"><h4>Comparar la TEA contra el WACC</h4>
+<table>
+<tr><th>TEA del préstamo vs. WACC</th><th>Resultado</th></tr>
+<tr><td>TEA &lt; WACC</td><td>Apalanca seguro</td></tr>
+<tr><td>TEA = WACC</td><td>Apalanca igual, por el escudo fiscal</td></tr>
+<tr><td>TEA &gt; WACC</td><td>En general no, pero <b>puede</b> apalancar si el escudo pesa</td></tr>
+</table>
+<div class="box key"><span class="tt">Regla exacta: comparar el costo neto de impuestos</span>
+<div class="f">Apalanca ⇔ TEA · (1 − T) &lt; WACC</div>
+TEA·(1 − T) es lo que realmente cuesta la deuda después del ahorro de impuesto. Explica los tres casos de arriba.</div>
+<ul>
+<li>Se compara la tasa del <b>préstamo del proyecto</b>, no el Kd de la empresa.</li>
+<li><b>Dos préstamos</b> → promedio ponderado por monto de sus TEA.</li>
+<li>Con riesgo crediticio alto o mucha deuda previa, el préstamo sale caro y se pierde el apalancamiento.</li>
+</ul></div>
+</div>
+<div class="box ok"><span class="tt">Cómo responder las preguntas de financiación</span>
+<ul>
+<li><b>"¿Tiene apalancamiento?"</b> → "Sí/No: el VAN del accionista (X) es mayor/menor que el puro (Y). La TEA del préstamo (a%), neta del escudo fiscal (a% × (1 − T) = b%), es menor/mayor que el WACC (c%): la deuda cuesta menos/más que lo que exige el capital."</li>
+<li><b>"Explique la variación entre VAN puro y del accionista"</b> → diferencia de tasa (préstamo vs. WACC) + escudo fiscal de los intereses.</li>
+<li><b>"¿Qué sistema elegiría?"</b> → según el objetivo (tabla de 6.2), justificando por cómo se mueven intereses y capital.</li>
+<li><b>"¿Conviene financiarse?"</b> → primero el VAN puro dice si el proyecto vale la pena; después el ΔVAN dice si el préstamo suma.</li>
+</ul></div>
+</section>
+
+<!-- ============================================================ 7 -->
+<section class="sec s7">
+<h2>7 · WACC (tasa de descuento)</h2>
+<div class="f big">WACC = K<sub>e</sub> · X<sub>e</sub> + K<sub>d</sub> · X<sub>d</sub> · (1 − T)</div>
+<div class="grid2">
+<table class="sym">
+<tr><th>Símbolo</th><th>Qué es y de dónde sale</th></tr>
+<tr><td>K<sub>e</sub></td><td>Costo del capital propio: lo que exigen los accionistas. Por CAPM (o ROE, o suma de riesgos)</td></tr>
+<tr><td>K<sub>d</sub></td><td>Costo de la deuda <b>existente</b>: promedio ponderado de las deudas financieras previas</td></tr>
+<tr><td>X<sub>e</sub>, X<sub>d</sub></td><td>Proporción de capital propio y de deuda (X<sub>e</sub> + X<sub>d</sub> = 1)</td></tr>
+<tr><td>T</td><td>Tasa de IIGG</td></tr>
+<tr><td>(1 − T)</td><td>Escudo fiscal: los intereses de la deuda se deducen</td></tr>
+</table>
+<div class="box key"><span class="tt">El WACC es de la empresa ANTES del proyecto</span>
+El <b>préstamo nuevo</b> del proyecto <b>no</b> entra en K<sub>d</sub> ni en X<sub>d</sub>: todavía no existe, se está evaluando. Con el WACC se descuentan <b>los dos</b> flujos (puro y del accionista). Siempre en TEA.</div>
+</div>
+
+<h3>7.1 K<sub>e</sub> por CAPM</h3>
+<div class="f big">K<sub>e</sub> = R<sub>f</sub> + β · (R<sub>m</sub> − R<sub>f</sub>) + RP</div>
+<div class="grid2">
+<table class="sym">
+<tr><td>R<sub>f</sub></td><td><b>Tasa libre de riesgo</b>: rinde una inversión sin riesgo (bono del Tesoro de EE.UU.). Es anual: no se ajusta por el plazo del bono</td></tr>
+<tr><td>R<sub>m</sub></td><td><b>Rendimiento esperado del mercado</b> de acciones</td></tr>
+<tr><td>R<sub>m</sub> − R<sub>f</sub></td><td><b>Prima / premio por riesgo de mercado</b>. Si te dan "premio por riesgo 8%", ya es esta resta</td></tr>
+<tr><td>β</td><td><b>Riesgo no diversificable</b>: cuánto se mueve la acción respecto del mercado. β &gt; 1 más volátil; "perfectamente correlacionada" → β = 1</td></tr>
+<tr><td>RP</td><td><b>Riesgo país</b>, si lo dan (1.350 pb = 13,5%). Se <b>suma</b>, no se multiplica</td></tr>
+</table>
+<div class="card"><h4>Casos</h4>
+<ul>
+<li><b>Riesgo país desde dos bonos</b>: RP = rendimiento del bono argentino − R<sub>f</sub> (el spread). No usar el bono argentino como R<sub>f</sub> ni como RP entero.</li>
+<li><b>Beta por sector</b> (tabla): elegí el sector <b>de la empresa</b>, no el de sus clientes ni el del proyecto. Se toma tal cual (no se desapalanca).</li>
+<li><b>No cotiza</b> → K<sub>e</sub> = <b>ROE</b> = Utilidad neta / Patrimonio neto.</li>
+<li><b>Empresa nueva / startup</b> → <b>suma de riesgos</b>: R<sub>f</sub> + RP + riesgo sector + riesgo empresa…</li>
+<li>Sin deuda → WACC = K<sub>e</sub>.</li>
+</ul></div>
+</div>
+
+<h3>7.2 K<sub>d</sub>: promedio ponderado de las deudas</h3>
+<div class="grid2">
+<div class="card">
+<div class="f big">K<sub>d</sub> = <span class="frac"><span>∑ D<sub>i</sub> · k<sub>i</sub></span><span>∑ D<sub>i</sub></span></span></div>
+<p>D<sub>i</sub> = monto de cada deuda · k<sub>i</sub> = su tasa (en TEA). Ej.: 100.000 al 10% y 900.000 al 20% → K<sub>d</sub> = <b>19%</b> (no 15%: se pondera por monto, no promedio simple).</p>
+<p><b>Si hay dos o más tasas, siempre se promedian ponderando por monto</b>: deudas existentes para el K<sub>d</sub>; préstamos del proyecto para comparar contra el WACC.</p></div>
+<div class="card"><h4>Qué deudas entran</h4>
+<ul>
+<li>✅ Deudas <b>financieras</b>: bancarias, de largo plazo, obligaciones negociables.</li>
+<li>❌ <b>Proveedores</b> (financian el WC, no los activos).</li>
+<li>❌ El <b>préstamo nuevo</b> del proyecto.</li>
+</ul>
+<h4>Casos borde</h4>
+<ul>
+<li>La empresa no tiene deuda → K<sub>d</sub> = 0 y X<sub>d</sub> = 0.</li>
+<li>Hay deuda pero no dan su tasa → supuesto: la tasa a la que el banco financia hoy a la empresa (la del préstamo, en TEA), escrito.</li>
+<li>"Costo de la deuda <b>neto del efecto impositivo</b>" → ya trae el (1 − T): va directo, <b>sin</b> multiplicar otra vez.</li>
+</ul></div>
+</div>
+
+<h3>7.3 X<sub>e</sub> y X<sub>d</sub></h3>
+<table>
+<tr><th>Te dan…</th><th>Cómo</th></tr>
+<tr><td>"El equity financia el 60% de los activos" / "30% deuda, 70% propio"</td><td>Directo</td></tr>
+<tr><td>Valor de mercado (precio de la acción × cantidad)</td><td>X<sub>e</sub> = E / (E + D). <b>Mercado antes que contable</b></td></tr>
+<tr><td>Balance</td><td>Sin proveedores: X<sub>d</sub> = deudas financieras / (deudas financieras + PN)</td></tr>
+<tr><td>Relación deuda / PN (D/E)</td><td><span class="fi">X<sub>d</sub> = <span class="frac"><span>D/PN</span><span>1 + D/PN</span></span></span>. "La deuda es 2/3 del PN" → X<sub>d</sub> = (2/3)/(5/3) = <b>40%</b>, no 66,7%</td></tr>
+</table>
+</section>
+
+<!-- ============================================================ 8 -->
+<section class="sec s8">
+<h2>8 · Quebranto impositivo</h2>
+
+<div class="box key"><span class="tt">La idea de fondo</span>
+El impuesto a las ganancias lo paga <b>la empresa entera</b>, sobre la suma de todos sus negocios y proyectos. Nuestro proyecto no paga ni ahorra impuesto "solo": lo que hace es <b>subir o bajar la ganancia total</b> de la empresa, y con eso subir o bajar lo que la empresa paga. La fila IIGG del proyecto mide <b>cuánto cambia el impuesto de la empresa</b> por hacer el proyecto.</div>
+
+<h3>8.1 Utilidad negativa del proyecto ≠ quebranto</h3>
+<div class="grid3">
+<div class="card case"><h4>Caso normal: la empresa gana plata</h4>
+<p>Si no dicen nada, la empresa tiene ganancias.</p>
+<ul>
+<li><b>UAI del proyecto &gt; 0</b> → la ganancia total sube → la empresa paga más. IIGG = <b>egreso</b> (UAI × T).</li>
+<li><b>UAI del proyecto &lt; 0</b> → la pérdida se compensa con las ganancias de los otros negocios → la empresa paga menos. IIGG = <b>ingreso</b> (ahorro de |UAI| × T), en el mismo año.</li>
+</ul>
+<p class="small">Una UAI negativa <b>no</b> es quebranto: es un ahorro de impuesto que suma al flujo.</p></div>
+<div class="card case"><h4>Quebranto: la empresa proyecta pérdidas</h4>
+<p>Solo si el enunciado dice que <b>la empresa en su conjunto</b> proyecta pérdidas en algún año.</p>
+<ul>
+<li>Ese año la empresa <b>no paga IIGG</b> → el del proyecto también es <b>0</b>, gane o pierda el proyecto.</li>
+<li>La pérdida de la empresa no se pierde: se <b>descuenta de las ganancias del año siguiente</b>. Nuestro proyecto cambió el tamaño de esa pérdida, y ese efecto aparece al año siguiente.</li>
+</ul></div>
+<div class="card case"><h4>Empresa que nunca paga</h4>
+<p>"Tiene pérdidas fiscales acumuladas y no pagará impuestos en el futuro previsible".</p>
+<ul>
+<li>IIGG = 0 en <b>todos</b> los años.</li>
+<li>No se traslada nada.</li>
+<li>El proyecto no tiene escudos fiscales (ni intereses, ni depreciación ahorran nada).</li>
+</ul></div>
+</div>
+
+<h3>8.2 Qué significa para nuestro proyecto</h3>
+<div class="grid2">
+<div class="card"><h4>Otros proyectos ganan y el nuestro pierde</h4>
+<p>Es el caso normal: nuestra pérdida baja la ganancia total y la empresa paga menos <b>ese mismo año</b>. El proyecto recibe un ahorro (IIGG como ingreso). Por eso al proyecto le conviene que la empresa gane plata: puede usar sus pérdidas enseguida.</p>
+<h4>La empresa pierde y el nuestro gana</h4>
+<p>Nuestra ganancia <b>achica el quebranto</b> de la empresa. Ese año no se paga nada, pero al año siguiente la empresa tiene menos pérdida para descontar → paga más. Para el proyecto: <b>el impuesto de su ganancia se paga un año después</b> (no se evita, se posterga).</p>
+<h4>La empresa pierde y el nuestro también pierde</h4>
+<p>Nuestra pérdida <b>agranda el quebranto</b>. Ese año no ahorra nada (no había impuesto que bajar), pero al año siguiente la empresa descuenta más → paga menos. Para el proyecto: <b>el ahorro llega un año tarde</b>.</p></div>
+<div class="card"><h4>Ejemplo: por qué se traslada aunque el proyecto gane</h4>
+<table>
+<tr><th>Año 1</th><th class="n">Resultado</th></tr>
+<tr><td>Negocio principal</td><td class="n">−1.000</td></tr>
+<tr><td>Nuestro proyecto</td><td class="n">+30</td></tr>
+<tr><td>Otro proyecto</td><td class="n">+40</td></tr>
+<tr><td><b>Quebranto de la empresa</b></td><td class="n"><b>−930</b></td></tr>
+</table>
+<p>La empresa traslada −930 al año siguiente, que <b>ya incluye</b> nuestro +30. Sin el proyecto hubiese trasladado −960. Al año siguiente descuenta 30 menos → paga 30 × T más por culpa de nuestro proyecto. Por eso nuestro +30 tiene que aparecer en el año 2 <b>aumentando la base</b>.</p>
+<div class="box warn" style="margin-bottom:0">Se traslada la <b>UAI</b> del proyecto de ese año, no la utilidad neta.</div></div>
+</div>
+
+<h3>8.3 Cómo se carga (procedimiento)</h3>
+<ol>
+<li><b>Año de quebranto</b>: IIGG = <b>0</b>.</li>
+<li><b>Año siguiente</b>: la UAI del proyecto del año de quebranto entra como <span class="chip gnd">GND</span>, para que cambie la base del impuesto como lo haría en la empresa.</li>
+<li>Se calcula el IIGG del año siguiente con ese efecto incluido.</li>
+<li>En <b>Ajustes</b> se pone el mismo importe con el efecto contrario: no es plata que se movió ese año.</li>
+</ol>
+
+<div class="grid2">
+<div class="card case"><h4>A · El proyecto GANA en el año de quebranto (UAI = +1.000)</h4>
+<table>
+<tr><th></th><th class="n">Año 1 (quebranto)</th><th class="n">Año 2</th></tr>
+<tr><td>UAI propia del proyecto</td><td class="n">+1.000</td><td class="n">+2.000</td></tr>
+<tr><td>Quebranto trasladado</td><td></td><td class="n"><b>+1.000</b> a la base</td></tr>
+<tr><td>Base del impuesto</td><td class="n">+1.000</td><td class="n">+3.000</td></tr>
+<tr><td>IIGG 35%</td><td class="n"><b>0</b></td><td class="n">−1.050 (egreso)</td></tr>
+<tr><td>Ajuste del quebranto</td><td></td><td class="n"><b>−1.000</b></td></tr>
+</table>
+<p>Funciona como un <b>ingreso gravado</b> extra en el año 2: el proyecto paga en el año 2 el impuesto que no pagó en el año 1. El ajuste lo saca porque esos 1.000 ya entraron a la caja en el año 1. <b>Malo para el proyecto</b> (impuesto postergado, pero se paga).</p></div>
+<div class="card case"><h4>B · El proyecto PIERDE en el año de quebranto (UAI = −1.000)</h4>
+<table>
+<tr><th></th><th class="n">Año 1 (quebranto)</th><th class="n">Año 2</th></tr>
+<tr><td>UAI propia del proyecto</td><td class="n">−1.000</td><td class="n">+2.000</td></tr>
+<tr><td>Quebranto trasladado</td><td></td><td class="n"><b>−1.000</b> a la base</td></tr>
+<tr><td>Base del impuesto</td><td class="n">−1.000</td><td class="n">+1.000</td></tr>
+<tr><td>IIGG 35%</td><td class="n"><b>0</b> (no hay ahorro)</td><td class="n">−350 (en vez de −700)</td></tr>
+<tr><td>Ajuste del quebranto</td><td></td><td class="n"><b>+1.000</b></td></tr>
+</table>
+<p>Funciona como un <b>gasto deducible</b> (escudo fiscal) en el año 2, igual que una depreciación: ahorra 350 de impuesto. El ajuste lo devuelve porque no salió plata en el año 2. <b>El ahorro llega un año tarde</b>.</p></div>
+</div>
+
+<div class="box key"><span class="tt">Sobre el signo (sin confundirse con "gastos negativos")</span>
+Pensá siempre en el <b>efecto sobre la base del impuesto</b>, no en el signo de la celda:
+<table>
+<tr><th>UAI del proyecto en el año de quebranto</th><th>Al año siguiente funciona como…</th><th>Efecto en la base</th><th>Ajuste</th><th>En una planilla donde la fila GND <b>se resta</b>, la celda va…</th></tr>
+<tr><td><b>Positiva</b> (+X)</td><td>Un <b>ingreso</b> gravado (más impuesto, egreso)</td><td>Suma X</td><td>Resta X</td><td><b>−X</b>: restar un gasto negativo = sumar</td></tr>
+<tr><td><b>Negativa</b> (−X)</td><td>Un <b>gasto</b> deducible (menos impuesto, ahorro)</td><td>Resta X</td><td>Suma X</td><td><b>+X</b>: un gasto común</td></tr>
+</table>
+<p style="margin-top:4px">El ajuste <b>siempre</b> tiene el efecto contrario al GND, para que el flujo no cuente plata que no se movió. Si escribís los egresos como números negativos y sumás todo, la celda del GND y la del ajuste quedan con signos opuestos.</p></div>
+
+<h3>8.4 Casos borde y errores</h3>
+<div class="grid2">
+<div class="card"><h4>Casos borde</h4>
+<ul>
+<li><b>Varios años seguidos de quebranto</b>: IIGG = 0 en todos; la UAI del proyecto de cada año se va acumulando y se traslada al primer año en que la empresa vuelve a ganar (criterio lógico; escribilo como supuesto).</li>
+<li><b>Quebranto en el último año</b> del horizonte: IIGG = 0 y el traslado caería fuera del proyecto. Dejalo afuera y aclaralo.</li>
+<li>El proyecto da <b>UAI = 0</b> en el año de quebranto: no hay nada que trasladar.</li>
+<li><b>Método alternativo aceptado</b>: trasladar el crédito fiscal (UAI × T) y restarlo directo del impuesto del año siguiente. Da lo mismo.</li>
+</ul></div>
+<div class="card"><h4>Errores que hay que evitar</h4>
+<ul>
+<li>Aplicar quebranto sin que el enunciado diga que la <b>empresa</b> proyecta pérdidas.</li>
+<li>Calcular IIGG en el año de quebranto porque el proyecto gana.</li>
+<li>Poner IIGG = 0 cuando el proyecto pierde pero la empresa gana (ahí es ahorro).</li>
+<li>Trasladar la utilidad neta en vez de la UAI.</li>
+<li>Cambiarle el efecto al trasladarlo (una ganancia tiene que aumentar la base, una pérdida reducirla).</li>
+<li>Olvidar el ajuste: el flujo contaría dos veces plata que no se movió.</li>
+</ul></div>
+</div>
+</section>
+
+</div>
+<script>
+(function(){
+  var secs=[].slice.call(document.querySelectorAll('section.sec'));
+  var side=document.getElementById('side');
+  var colors=['--s1','--s2','--s3','--s4','--s5','--s6','--s7','--s8'];
+  var links=[],subs=[];
+  secs.forEach(function(s,i){
+    s.id='s'+(i+1);
+    var title=s.querySelector('h2').textContent.replace(/^\d+\s*·\s*/,'');
+    var a=document.createElement('a');a.href='#parte-'+(i+1);a.className='sec-link';
+    a.innerHTML='<span class="dot" style="background:var('+colors[i]+')"></span>'+(i+1)+' · '+title;
+    side.appendChild(a);links.push(a);
+    var box=document.createElement('div');box.className='subs';
+    [].slice.call(s.querySelectorAll('h3')).forEach(function(h,j){
+      h.id=s.id+'-'+(j+1);
+      var l=document.createElement('a');l.href='#'+h.id;l.textContent=h.textContent;box.appendChild(l);
+    });
+    side.appendChild(box);subs.push(box);
+    var pg=document.createElement('div');pg.className='pager';
+    var prev=secs[i-1],next=secs[i+1];
+    pg.innerHTML=(i>0?'<a href="#parte-'+i+'">← '+secs[i-1].querySelector('h2').textContent+'</a>':'')+'<span></span>'+
+      (i<secs.length-1?'<a href="#parte-'+(i+2)+'">'+secs[i+1].querySelector('h2').textContent+' →</a>':'');
+    s.appendChild(pg);
+  });
+  function show(){
+    var h=location.hash.slice(1)||'parte-1'; h=h.replace(/^parte-/,'s');
+    var target=document.getElementById(h);
+    var sec=target?(target.closest('section.sec')):secs[0];
+    if(!sec)sec=secs[0];
+    secs.forEach(function(s,i){var on=s===sec;s.classList.toggle('active',on);links[i].classList.toggle('on',on);subs[i].classList.toggle('on',on);});
+    if(target&&target.tagName==='H3')target.scrollIntoView();else requestAnimationFrame(function(){window.scrollTo(0,0);});
+  }
+  window.addEventListener('hashchange',show);show();
+})();
+</script>
+</body>
+</html>

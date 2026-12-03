@@ -133,6 +133,8 @@ Años 1–3: solo interés (10% × 18.150.000 = 1.815.000). Años 4–9: capital
 
 > [!warning] Gracia total (no se paga nada)
 > Si el enunciado dice que no se paga **ni capital ni interés**, ese año va **en blanco** y se arma el préstamo en los años restantes. Si dice que los intereses se **capitalizan**, el saldo crece. *"Va a depender del atorrante que haga el enunciado… va a estar muy explícito."* [Clase 23/10]
+>
+> **Intereses capitalizados** (el interés de la gracia "se suma al total"): $\text{Saldo} = P \cdot (1 + i)^{\text{años de gracia}}$, y la cuota se calcula sobre ese saldo con $n = \text{plazo} - \text{gracia}$. En los años de gracia no hay interés ni capital en el flujo. [Resumen amigo] [Consulta Claude 1/12]
 
 > [!note] Variante: juntar las cuotas diferidas
 > Un alumno propuso pagar las dos cuotas juntas en el año 2. Jorge: *"Es creativo, no está mal"*, siempre que lo aclares y **no pagues más capital del que te prestaron**. Lo estándar es redistribuir en los años que quedan. [Clase 23/10]

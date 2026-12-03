@@ -74,6 +74,27 @@ $$P \cdot Q = CV + CF + c \cdot P \cdot Q \;\;\Rightarrow\;\; P = \frac{CV + CF}
 
 (Con c = 1% se divide por 0,99.)
 
+### Parcial AdManager: cantidad de equilibrio (resolución del profe)
+
+Q = agencias suscriptas. Los costos que son un % de la venta se descuentan del precio, como en Toldo. [Resolución Parcial] [Consulta Claude 1/12]
+
+- **CF** = nómina 201.600 (16.800 × 12) + licencias 6.000 + alquiler (costo de oportunidad) 24.000 + depreciación 201.000 (software y equipamiento original) = **432.600**. Incluye la depreciación, como dice Jorge.
+- **Contribución por agencia** = 9.600 × 0,9 (descuento) × 0,97 (IIBB) × (1 − 0,15 − 0,02) (inversión comercial y comisiones) − 1.320 (cloud) = **5.636**.
+- **Q\* = 432.600 / 5.636 ≈ 77 agencias**. El año 1 (45) da pérdida y desde el año 3 (105) gana.
+- El profe deja el fee de implementación **afuera** de la contribución: supone que cubre el costo comercial de cada alta.
+- **Intereses: afuera.**
+- **Precio de equilibrio**: es la misma ecuación despejando P con la Q dada.
+
+### Recuperatorio Farmaplus: equilibrio de un canal con canibalización
+
+*"¿Cuántos pedidos mensuales necesita el canal online para cubrir sus propios costos fijos?"* [Consulta Claude 2/12]
+
+- **CF propios del canal**: atención al cliente 2 × 1.800 × 13 × 1,4 / 12 = 5.460 + marketing 3.000 = **8.460/mes**. Nube, DevOps y base de datos son de la plataforma, no del canal.
+- **Contribución por pedido** con la erosión adentro: 25 × **60%** × 32% − 2 (logística) − 0,75 (comisión 3%) = **2,05**. El pedido de un cliente nuevo deja 5,25; el de un cliente que viene del mostrador **pierde** 2,75 (no suma margen y carga logística y comisión). 0,6 × 5,25 − 0,4 × 2,75 = 2,05.
+- **Q\* = 8.460 / 2,05 ≈ 4.127 pedidos/mes** contra 7.000 del año 1 → margen de seguridad 41%.
+- Variante con la depreciación del picking (criterio de Jorge del Parcial): (8.460 + 833) / 2,05 ≈ 4.533. Elegí y escribilo.
+- ❌ Error que tuve: (CMV + logística + comisión + marketing) / 12 / ticket. Mezcla variables con fijos y divide por el precio: no es un equilibrio. Equilibrio = **CF / contribución unitaria**.
+
 ## 5. Elasticidad precio de la demanda
 
 $$E = \frac{\Delta Q / Q_1}{\Delta P / P_1} \quad\Rightarrow\quad P_2 = P_1 \left(1 + \frac{(Q_2 - Q_1)/Q_1}{E}\right)$$
@@ -81,6 +102,20 @@ $$E = \frac{\Delta Q / Q_1}{\Delta P / P_1} \quad\Rightarrow\quad P_2 = P_1 \lef
 - E es **negativa** en una demanda normal: si te dan "elasticidad 0,9", usá **−0,9**. Si la cantidad sube, el precio baja.
 - Se usa con **variaciones porcentuales**, no con diferencias de unidades.
 - Supone que **todas las demás variables quedan fijas** (la demanda es multivariable). [Clase 25/09]
+- **Nombre**: "elasticidad", "elasticidad precio" y "elasticidad de la demanda" son la misma, la **elasticidad precio de la demanda**. Las otras (ingreso, cruzada) no se usan en la materia. [Consulta Claude 02/12]
+- **ΔP% es la variación, no el factor**: (P₂ − P₁) / P₁. Sube 5% → **0,05** (no 1,05). Control: si con 1,05 la cantidad se desploma (1 − 0,8 × 1,05 = 0,16), está mal. [Consulta Claude 02/12]
+
+### Recuperatorio 2023 · Proyectar Q cuando te dan la suba de precio
+
+> "En el año 4 y 5 se incrementa 5% por año considerando que su elasticidad es de 0.8."
+
+$Q_2 = Q_1 \cdot (1 + E \cdot \Delta P\%)$ = Q₁ × (1 − 0,8 × 0,05) = Q₁ × **0,96** [Consulta Claude 02/12]
+
+| Año | Precio | Q |
+|---|---:|---:|
+| 3 | 3.500 | 110.500 |
+| 4 | 3.675 | 106.080 |
+| 5 | 3.858,75 | ≈ 101.837 |
 
 ### Ej 46 Bielsa (verificado contra la clase)
 

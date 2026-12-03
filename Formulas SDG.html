@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fórmulas SDG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+:root{
+  --bg:#f5f6f8; --surface:#fff; --ink:#1b2130; --muted:#5f6878; --faint:#8a93a3; --line:#e4e7ec; --soft:#f2f4f7;
+  --accent:#2d55c4; --accent-soft:#edf1fb; --warn:#8f6212; --warn-bg:#fbf4e4;
+  --iai:#21794a; --iai-bg:#e8f3ec; --eai:#b0392f; --eai-bg:#f8ebea; --gnd:#6a45a6; --gnd-bg:#f0ebf7;
+  --inai:#2a62a6; --inai-bg:#e9f0f9; --enai:#a35d0f; --enai-bg:#f8efe2;
+  --s1:#3b5b92; --s2:#2f7d57; --s3:#a2502e; --s4:#6f4fa6; --s5:#257a80; --s6:#2f63a8; --s7:#5a52b5; --s8:#a63d63; --s9:#4d6b2f; --s10:#8a5a12; --s11:#1f6f9c; --s12:#7a3f8f;
+  --font-body:"Inter",system-ui,"Segoe UI",Roboto,Arial,sans-serif;
+  --font-head:"Space Grotesk","Inter","Segoe UI",sans-serif;
+  --font-math:"Cambria Math",Cambria,"STIX Two Math","Times New Roman",serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:13.5px/1.45 var(--font-body)}
+.s1{--sc:var(--s1)} .s2{--sc:var(--s2)} .s3{--sc:var(--s3)} .s4{--sc:var(--s4)} .s5{--sc:var(--s5)}
+.s6{--sc:var(--s6)} .s7{--sc:var(--s7)} .s8{--sc:var(--s8)} .s9{--sc:var(--s9)}
+.s10{--sc:var(--s10)} .s11{--sc:var(--s11)} .s12{--sc:var(--s12)}
+h1,h2,h3{font-family:var(--font-head);line-height:1.25;margin:0}
+h1{font-size:24px;letter-spacing:-.4px}
+h2{font-size:19px;letter-spacing:-.3px;margin-bottom:10px}
+h2::before{content:"";display:block;width:32px;height:3px;border-radius:2px;background:var(--sc);margin-bottom:8px}
+h3{font-size:13.5px;font-weight:600;margin-bottom:6px}
+p{margin:0 0 8px}
+b{font-weight:600}
+.muted{color:var(--muted)}
+.note{font-size:12px;color:var(--muted);margin:6px 0 0}
+
+/* secciones y tarjetas */
+section.sec{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 22px;margin-bottom:14px;scroll-margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px}
+.grid>*{min-width:0}
+.fc{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.fc.wide{grid-column:1/-1}
+
+/* fórmula */
+.f{font-family:var(--font-math);font-size:16px;background:var(--soft);border-radius:8px;padding:7px 10px;margin:0 0 8px;text-align:center;overflow-x:auto;white-space:nowrap}
+.f + .f{margin-top:-4px}
+.fi{font-family:var(--font-math);font-size:1.08em;white-space:nowrap}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px}
+.frac>span{padding:0 4px;line-height:1.3}
+.frac>span:first-child{border-bottom:1px solid currentColor}
+
+/* referencias de componentes */
+dl.ref{display:grid;grid-template-columns:max-content 1fr;gap:2px 10px;margin:0;font-size:12.5px}
+dl.ref dt{font-family:var(--font-math);font-size:14px;color:var(--accent);white-space:nowrap}
+dl.ref dd{margin:0;color:var(--ink)}
+
+/* tablas */
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{padding:3px 6px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+td.m{font-family:var(--font-math);font-size:14px;white-space:nowrap}
+.tbl{overflow-x:auto}
+
+.chip{display:inline-block;padding:0 8px;border-radius:999px;font-weight:600;font-size:12px;line-height:1.7;white-space:nowrap}
+.iai{color:var(--iai);background:var(--iai-bg)} .eai{color:var(--eai);background:var(--eai-bg)}
+.gnd{color:var(--gnd);background:var(--gnd-bg)} .inai{color:var(--inai);background:var(--inai-bg)}
+.enai{color:var(--enai);background:var(--enai-bg)}
+.warn{background:var(--warn-bg);color:var(--warn);border-radius:6px;padding:5px 9px;font-size:12px;margin-top:6px}
+
+/* layout pantalla */
+nav.side{display:none}
+.toc{display:none}
+@media screen{
+  body{display:grid;grid-template-columns:200px minmax(0,1fr)}
+  nav.side{display:block;position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--surface);border-right:1px solid var(--line);padding:20px 10px}
+  nav.side .brand{font-family:var(--font-head);font-weight:700;font-size:17px;padding:0 10px}
+  nav.side .sub{font-size:13px;color:var(--muted);padding:2px 10px 18px}
+  nav.side a{display:flex;align-items:center;gap:8px;padding:4px 8px;border-radius:8px;text-decoration:none;color:inherit;font-size:13px;font-weight:500}
+  nav.side a:hover{background:var(--soft)}
+  nav.side a:focus-visible{outline:2px solid var(--accent)}
+  nav.side .dot{width:8px;height:8px;border-radius:50%;flex:none}
+  .page{max-width:1320px;width:100%;margin:0 auto;padding-block:20px 40px;padding-left:max(28px,env(safe-area-inset-left,0px));padding-right:max(28px,env(safe-area-inset-right,0px))}
+  .cover{margin-bottom:14px}
+}
+@media screen and (max-width:900px){
+  body{grid-template-columns:1fr}
+  nav.side{position:sticky;top:env(safe-area-inset-top,0px);height:auto;z-index:5;display:flex;gap:2px;overflow-x:auto;white-space:nowrap;border-right:0;border-bottom:1px solid var(--line);padding:6px max(12px,env(safe-area-inset-left,0px))}
+  nav.side .brand,nav.side .sub{display:none}
+  nav.side a{font-size:13px}
+  .page{padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  section.sec{padding:24px 16px;border-radius:12px;scroll-margin-top:56px}
+  .grid{grid-template-columns:1fr}
+  .f{font-size:15px}
+}
+
+/* papel */
+@page{size:A4;margin:9mm}
+@media print{
+  html{scroll-behavior:auto}
+  body{display:block;background:#fff;font:9.5px/1.4 var(--font-body)}
+  nav.side{display:none!important}
+  .cover{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;border-bottom:2px solid var(--ink);padding-bottom:5px;margin-bottom:8px}
+  h1{font-size:18px}
+  .toc{display:flex;flex-wrap:wrap;gap:3px;font-size:8px}
+  .toc span{padding:1px 5px;border-radius:9px;color:#fff;font-weight:600}
+  section.sec{border:0;border-radius:0;padding:0;margin:0 0 8px}
+  h2{font-size:14px;margin:4px 0 6px;break-after:avoid}
+  h2::before{width:28px;height:3px;margin-bottom:5px}
+  h3{font-size:10.5px;margin-bottom:4px}
+  .grid{grid-template-columns:1fr 1fr 1fr;gap:5px}
+  .fc{padding:6px 8px;border-radius:6px;break-inside:avoid}
+  .f{font-size:12px;padding:5px 8px;margin-bottom:5px;border-radius:5px;white-space:normal}
+  dl.ref{font-size:9px;gap:1px 8px}
+  dl.ref dt{font-size:10px}
+  table{font-size:9px} th{font-size:7.5px} th,td{padding:2px 4px} td.m{font-size:10px}
+  .chip{font-size:7.5px;padding:0 4px}
+  .warn,.note{font-size:8.5px;padding:3px 6px;margin-top:4px}
+}
+</style>
+</head>
+<body>
+<nav class="side" id="side"><div class="brand">Fórmulas SDG</div><div class="sub">Solo fórmulas y referencias</div></nav>
+<div class="page">
+
+<div class="cover">
+  <div>
+    <h1>Fórmulas · Sistemas de Gestión</h1>
+    <div class="muted">Cada fórmula con la referencia de sus componentes</div>
+  </div>
+  <div class="toc">
+    <span style="background:var(--s1)">Tasas</span><span style="background:var(--s2)">Flujo</span><span style="background:var(--s3)">Evaluación</span><span style="background:var(--s4)">Ventas y precio</span><span style="background:var(--s5)">Equilibrio</span><span style="background:var(--s6)">Costos</span><span style="background:var(--s7)">Sueldos</span><span style="background:var(--s8)">Inversiones</span><span style="background:var(--s9)">Working Capital</span><span style="background:var(--s10)">Préstamos</span><span style="background:var(--s11)">WACC</span><span style="background:var(--s12)">Quebranto</span>
+  </div>
+</div>
+
+<!-- ====================================================== 1 TASAS -->
+<section class="sec s1" id="tasas">
+<h2>1 · Tasas y capitalización</h2>
+<div class="grid">
+
+<div class="fc"><h3>TEA desde una TNA</h3>
+<div class="f">TEA = <span class="fi">(1 + <span class="frac"><span>TNA</span><span>m</span></span>)<sup>m</sup> − 1</span></div>
+<dl class="ref">
+<dt>TNA</dt><dd>Tasa nominal anual ("X% anual capitalizable…"). No se usa directa</dd>
+<dt>m</dt><dd>Capitalizaciones en el año (ver tabla)</dd>
+<dt>TNA/m</dt><dd>Tasa efectiva de cada período</dd>
+<dt>TEA</dt><dd>Lo que realmente rinde o cuesta en un año</dd>
+</dl>
+<p class="note">Si no dice cada cuánto capitaliza → m = 1 (anual, TEA = TNA), como supuesto.</p></div>
+
+<div class="fc"><h3>TEA desde una tasa efectiva de período</h3>
+<div class="f">TEA = (1 + i<sub>p</sub>)<sup>k</sup> − 1</div>
+<dl class="ref">
+<dt>i<sub>p</sub></dt><dd>Tasa efectiva del período (TEM, bimestral…), en decimal</dd>
+<dt>k</dt><dd>Cantidad de esos períodos en un año (12 si es mensual)</dd>
+</dl></div>
+
+<div class="fc"><h3>TEM</h3>
+<div class="f">TEM = <span class="frac"><span>TNA</span><span>12</span></span> &nbsp;·&nbsp; TEM = (1 + TEA)<sup>1/12</sup> − 1</div>
+<dl class="ref">
+<dt>TNA/12</dt><dd>Si te dan una TNA capitalizable mensualmente</dd>
+<dt>(1+TEA)<sup>1/12</sup></dt><dd>Si te dan la TEA y necesitás la mensual equivalente</dd>
+</dl></div>
+
+<div class="fc"><h3>Tasas equivalentes entre plazos</h3>
+<div class="f">i<sub>2</sub> = (1 + i<sub>1</sub>)<sup>n<sub>2</sub> / n<sub>1</sub></sup> − 1</div>
+<dl class="ref">
+<dt>i<sub>1</sub></dt><dd>Tasa efectiva conocida, para un plazo de n<sub>1</sub> días</dd>
+<dt>i<sub>2</sub></dt><dd>Tasa efectiva buscada, para n<sub>2</sub> días</dd>
+</dl></div>
+
+<div class="fc wide"><h3>Forma general (en días)</h3>
+<div class="f">i<sub>(w)</sub> = <span class="fi">(1 + J<sub>(t)</sub> · <span class="frac"><span>t</span><span>u<sub>t</sub></span></span>)<sup>w/t</sup> − 1</span></div>
+<dl class="ref">
+<dt>J<sub>(t)</sub></dt><dd>TNA capitalizable cada t días</dd>
+<dt>t</dt><dd>Días de cada período de capitalización (30 si es mensual)</dd>
+<dt>u<sub>t</sub></dt><dd>Días del año comercial: 360</dd>
+<dt>J<sub>(t)</sub>·t/u<sub>t</sub></dt><dd>Tasa efectiva de un período de t días (= TNA/m)</dd>
+<dt>w</dt><dd>Días del plazo de la tasa buscada (360 para la TEA)</dd>
+<dt>w/t</dt><dd>Períodos de capitalización que entran en w (= m si w = 360)</dd>
+<dt>i<sub>(w)</sub></dt><dd>Tasa efectiva resultante para w días</dd>
+</dl></div>
+
+<div class="fc"><h3>Valor presente y futuro</h3>
+<div class="f">VF = VP · (1 + i)<sup>n</sup> &nbsp;·&nbsp; VP = <span class="frac"><span>VF</span><span>(1 + i)<sup>n</sup></span></span></div>
+<dl class="ref">
+<dt>VP</dt><dd>Valor hoy</dd>
+<dt>VF</dt><dd>Valor dentro de n períodos</dd>
+<dt>i</dt><dd>Tasa efectiva del mismo período que n</dd>
+<dt>n</dt><dd>Períodos que separan los dos valores</dd>
+</dl></div>
+
+<div class="fc"><h3>Tabla de capitalizaciones</h3>
+<table>
+<tr><th>Capitalización</th><th class="n">m</th><th class="n">t (días)</th></tr>
+<tr><td>Diaria</td><td class="n">360</td><td class="n">1</td></tr>
+<tr><td>Mensual</td><td class="n">12</td><td class="n">30</td></tr>
+<tr><td>Bimestral / a 60 días</td><td class="n">6</td><td class="n">60</td></tr>
+<tr><td>Trimestral / a 90 días</td><td class="n">4</td><td class="n">90</td></tr>
+<tr><td>Cuatrimestral</td><td class="n">3</td><td class="n">120</td></tr>
+<tr><td>Semestral</td><td class="n">2</td><td class="n">180</td></tr>
+<tr><td>Anual</td><td class="n">1</td><td class="n">360</td></tr>
+</table>
+<p class="note">A igual TNA, más capitalizaciones → mayor TEA. Comparar y usar siempre la TEA (el flujo es anual).</p></div>
+
+</div>
+</section>
+
+<!-- ====================================================== 2 FLUJO -->
+<section class="sec s2" id="flujo">
+<h2>2 · Estructura del flujo de fondos</h2>
+<div class="grid">
+
+<div class="fc wide"><h3>Las filas, en orden</h3>
+<div class="f">UAI = IAI − EAI − GND</div>
+<div class="f">IIGG = UAI × T &nbsp;·&nbsp; UN = UAI − IIGG</div>
+<div class="f">FC = UN + Ajuste GND + INAI − ENAI</div>
+<dl class="ref">
+<dt><span class="chip iai">IAI</span></dt><dd>Ingresos afectos a impuesto (venta neta, venta de activos, ahorros)</dd>
+<dt><span class="chip eai">EAI</span></dt><dd>Egresos afectos (costos, sueldos, intereses, indemnizaciones, costo de oportunidad)</dd>
+<dt><span class="chip gnd">GND</span></dt><dd>Gastos no desembolsables (depreciación, valor libro, quebranto trasladado)</dd>
+<dt>T</dt><dd>Tasa de impuesto a las ganancias</dd>
+<dt>UAI / UN</dt><dd>Utilidad antes de impuestos / utilidad neta</dd>
+<dt>Ajuste GND</dt><dd>Los mismos GND, devueltos con signo contrario</dd>
+<dt><span class="chip inai">INAI</span></dt><dd>Ingresos no afectos (préstamo recibido, recupero de WC)</dd>
+<dt><span class="chip enai">ENAI</span></dt><dd>Egresos no afectos (inversiones, ΔWC, amortización de capital)</dd>
+</dl>
+<p class="warn">Signo del IIGG: UAI &gt; 0 → egreso (se paga). UAI &lt; 0 con la empresa ganando → ingreso (ahorro). Empresa en quebranto → 0.</p></div>
+
+<div class="fc"><h3>Escudo fiscal</h3>
+<div class="f">Ahorro de impuesto = Gasto deducible × T</div>
+<dl class="ref">
+<dt>Gasto deducible</dt><dd>Depreciación, VL, intereses, pérdidas, indemnizaciones</dd>
+</dl></div>
+
+<div class="fc"><h3>Importe neto de impuestos</h3>
+<div class="f">X<sub>neto</sub> = X · (1 − T)</div>
+<dl class="ref">
+<dt>X</dt><dd>Ingreso o gasto antes de impuestos</dd>
+<dt>(1 − T)</dt><dd>Parte que queda después del IIGG</dd>
+</dl></div>
+
+<div class="fc"><h3>Flujo incremental</h3>
+<div class="f">FC<sub>incremental</sub> = FC<sub>con proyecto</sub> − FC<sub>sin proyecto</sub></div>
+<p class="note">Lo que crece con el proyecto va como ingreso; lo que cae, como egreso.</p></div>
+
+<div class="fc"><h3>Sin IVA</h3>
+<div class="f">Neto = <span class="frac"><span>Con IVA</span><span>1 + alícuota</span></span> &nbsp;(÷ 1,21 · ÷ 1,105)</div>
+<dl class="ref">
+<dt>alícuota</dt><dd>21% general, 10,5% reducida</dd>
+</dl></div>
+
+</div>
+</section>
+
+<!-- ====================================================== 3 EVALUACIÓN -->
+<section class="sec s3" id="evaluacion">
+<h2>3 · VAN, TIR y Payback</h2>
+<div class="grid">
+
+<div class="fc"><h3>VAN</h3>
+<div class="f">VAN = FC<sub>0</sub> + <span class="fi">∑<sub>t=1</sub><sup>n</sup> <span class="frac"><span>FC<sub>t</sub></span><span>(1 + r)<sup>t</sup></span></span></span></div>
+<dl class="ref">
+<dt>FC<sub>0</sub></dt><dd>Flujo del año 0 (no se descuenta)</dd>
+<dt>FC<sub>t</sub></dt><dd>Flujo de caja del año t</dd>
+<dt>r</dt><dd>Tasa de descuento efectiva anual (WACC)</dd>
+<dt>n</dt><dd>Último año del horizonte</dd>
+</dl>
+<p class="note">Excel: =VNA(r; FC1:FCn) + FC0</p></div>
+
+<div class="fc"><h3>TIR</h3>
+<div class="f">0 = FC<sub>0</sub> + <span class="fi">∑<sub>t=1</sub><sup>n</sup> <span class="frac"><span>FC<sub>t</sub></span><span>(1 + TIR)<sup>t</sup></span></span></span></div>
+<dl class="ref">
+<dt>TIR</dt><dd>Tasa que hace VAN = 0 (rendimiento propio del proyecto)</dd>
+<dt>TIR &gt; r</dt><dd>⇔ VAN &gt; 0</dd>
+</dl>
+<p class="note">Excel: =TIR(FC0:FCn)</p></div>
+
+<div class="fc"><h3>Payback simple</h3>
+<div class="f">PB = a + <span class="frac"><span>| Acum<sub>a</sub> |</span><span>FC<sub>a+1</sub></span></span></div>
+<dl class="ref">
+<dt>Acum<sub>t</sub></dt><dd>Flujo acumulado hasta el año t</dd>
+<dt>a</dt><dd>Último año con acumulado negativo</dd>
+<dt>|Acum<sub>a</sub>|</dt><dd>Lo que falta recuperar al final del año a</dd>
+<dt>FC<sub>a+1</sub></dt><dd>Flujo del año siguiente (el que recupera)</dd>
+</dl>
+<p class="note">Meses = parte decimal × 12.</p></div>
+
+<div class="fc"><h3>Payback descontado</h3>
+<div class="f">FC'<sub>t</sub> = <span class="frac"><span>FC<sub>t</sub></span><span>(1 + r)<sup>t</sup></span></span> &nbsp;→ misma fórmula con FC'</div>
+<dl class="ref">
+<dt>FC'<sub>t</sub></dt><dd>Flujo del año t a valor presente</dd>
+</dl></div>
+
+</div>
+</section>
+
+<!-- ====================================================== 4 INGRESOS Y PRECIO -->
+<section class="sec s4" id="ingresos">
+<h2>4 · Ventas y precio</h2>
+<div class="grid">
+
+<div class="fc wide"><h3>Venta neta</h3>
+<div class="f">VN = P · Q · (1 − dev) · (1 − desc) · (1 − iibb)</div>
+<dl class="ref">
+<dt>P · Q</dt><dd>Venta bruta: precio sin IVA × unidades <b>vendidas</b></dd>
+<dt>dev</dt><dd>% de devoluciones, sobre la bruta</dd>
+<dt>desc</dt><dd>% de descuentos, sobre (bruta − devoluciones)</dd>
+<dt>iibb</dt><dd>% de Ingresos Brutos, sobre lo que queda</dd>
+</dl>
+<p class="note">Regalías, comisiones y licencias no restan acá: van como EAI aparte. Si el enunciado da otra base, manda el enunciado.</p></div>
+
+<div class="fc"><h3>Markup (sobre el costo)</h3>
+<div class="f">P = C · (1 + mk) &nbsp;·&nbsp; mk = <span class="frac"><span>P − C</span><span>C</span></span></div>
+<dl class="ref">
+<dt>C</dt><dd>Costo total unitario (CT<sub>u</sub>) o valor libro si es "sobre VL"</dd>
+<dt>mk</dt><dd>% que se agrega al costo</dd>
+</dl></div>
+
+<div class="fc"><h3>Margen (sobre el precio)</h3>
+<div class="f">P = <span class="frac"><span>C</span><span>1 − m</span></span> &nbsp;·&nbsp; m = <span class="frac"><span>P − C</span><span>P</span></span></div>
+<dl class="ref">
+<dt>m</dt><dd>% del precio que es ganancia</dd>
+</dl></div>
+
+<div class="fc"><h3>Conversión markup ↔ margen</h3>
+<div class="f">mk = <span class="frac"><span>m</span><span>1 − m</span></span> &nbsp;·&nbsp; m = <span class="frac"><span>mk</span><span>1 + mk</span></span></div>
+</div>
+
+<div class="fc"><h3>Valor libro desde un precio con markup</h3>
+<div class="f">VL = <span class="frac"><span>P<sub>sin IVA</sub></span><span>1 + mk</span></span></div>
+<dl class="ref">
+<dt>P<sub>sin IVA</sub></dt><dd>Precio de venta del activo, ya dividido por 1,21</dd>
+</dl></div>
+
+</div>
+</section>
+
+<section class="sec s5" id="equilibrio">
+<h2>5 · Elasticidad y equilibrio</h2>
+<div class="grid">
+
+<div class="fc"><h3>Elasticidad precio</h3>
+<div class="f">E = <span class="frac"><span>ΔQ / Q<sub>1</sub></span><span>ΔP / P<sub>1</sub></span></span> = <span class="frac"><span>ΔQ%</span><span>ΔP%</span></span></div>
+<dl class="ref">
+<dt>E</dt><dd>Negativa en demanda normal ("0,9" → −0,9)</dd>
+<dt>|E| &gt; 1</dt><dd>Elástica · |E| &lt; 1 inelástica</dd>
+<dt>Q<sub>1</sub>, P<sub>1</sub></dt><dd>Cantidad y precio de partida</dd>
+<dt>Nombre</dt><dd>"Elasticidad", "elasticidad precio" y "elasticidad de la demanda" son la misma: elasticidad precio de la demanda</dd>
+</dl></div>
+
+<div class="fc"><h3>Proyectar con elasticidad</h3>
+<div class="f">Q<sub>2</sub> = Q<sub>1</sub> · (1 + E · ΔP%)</div>
+<div class="f">P<sub>2</sub> = P<sub>1</sub> · <span class="fi">(1 + <span class="frac"><span>ΔQ%</span><span>E</span></span>)</span></div>
+<dl class="ref">
+<dt>ΔP%</dt><dd>Variación, no factor: (P<sub>2</sub> − P<sub>1</sub>) / P<sub>1</sub>. Sube 20% → 0,20 (no 1,20) · baja 5% → −0,05</dd>
+<dt>ΔQ%</dt><dd>Igual: (Q<sub>2</sub> − Q<sub>1</sub>) / Q<sub>1</sub></dd>
+</dl>
+</div>
+
+<div class="fc wide"><h3>Elasticidad cuando también se mueve el mercado</h3>
+<div class="f">E = <span class="frac"><span>(Q<sub>real</sub> − Q<sub>sin cambio de precio</sub>) / Q<sub>sin cambio de precio</sub></span><span>ΔP / P<sub>1</sub></span></span> &nbsp;·&nbsp; Q<sub>sin cambio de precio</sub> = Q<sub>ant</sub> · (1 + g<sub>mercado</sub>)</div>
+<dl class="ref">
+<dt>Q<sub>real</sub></dt><dd>Lo que se vende (u objetivo) con el precio nuevo</dd>
+<dt>g<sub>mercado</sub></dt><dd>Variación del mercado (lo que no se debe al precio)</dd>
+</dl></div>
+
+<div class="fc"><h3>Equilibrio sin elasticidad</h3>
+<div class="f">MC<sub>u</sub> = P − CV<sub>u</sub></div>
+<div class="f">Q<sub>e</sub> = <span class="frac"><span>CF</span><span>P − CV<sub>u</sub></span></span> &nbsp;·&nbsp; P<sub>e</sub> = CV<sub>u</sub> + <span class="frac"><span>CF</span><span>Q</span></span></div>
+<dl class="ref">
+<dt>MC<sub>u</sub></dt><dd>Margen de contribución unitario</dd>
+<dt>CF</dt><dd>Costos fijos totales del año (sin intereses)</dd>
+<dt>CV<sub>u</sub></dt><dd>Costo variable por unidad</dd>
+<dt>Q<sub>e</sub>, P<sub>e</sub></dt><dd>Cantidad / precio que dejan UAI = 0</dd>
+</dl></div>
+
+<div class="fc"><h3>Equilibrio con costos % de la venta</h3>
+<div class="f">MC<sub>u</sub> = P · (1 − d)(1 − iibb)(1 − c) − CV<sub>u</sub></div>
+<div class="f">MS = <span class="frac"><span>Q<sub>proy</sub> − Q<sub>e</sub></span><span>Q<sub>proy</sub></span></span></div>
+<dl class="ref">
+<dt>d, iibb, c</dt><dd>% de descuento, IIBB, comisión o regalía</dd>
+<dt>MS</dt><dd>Margen de seguridad</dd>
+</dl></div>
+
+<div class="fc wide"><h3>Equilibrio con demanda elástica</h3>
+<div class="f">Q(P) = Q<sub>0</sub> · <span class="fi">[1 + E · <span class="frac"><span>P − P<sub>0</sub></span><span>P<sub>0</sub></span></span>]</span> = A + B · P</div>
+<div class="f">B = <span class="frac"><span>E · Q<sub>0</sub></span><span>P<sub>0</sub></span></span> &nbsp;·&nbsp; A = Q<sub>0</sub> · (1 − E)</div>
+<div class="f">(P − CV<sub>u</sub>) · Q(P) = CF &nbsp;⇒&nbsp; B·P² + (A − B·CV<sub>u</sub>)·P − (A·CV<sub>u</sub> + CF) = 0</div>
+<div class="f">P = <span class="frac"><span>−b ± √(b² − 4ac)</span><span>2a</span></span> &nbsp;con a = B, b = A − B·CV<sub>u</sub>, c = −(A·CV<sub>u</sub> + CF)</div>
+<dl class="ref">
+<dt>P<sub>0</sub>, Q<sub>0</sub></dt><dd>Precio actual y cantidad si no cambia el precio</dd>
+<dt>Q(P)</dt><dd>Cantidad que se vende a un precio P</dd>
+<dt>A, B</dt><dd>Ordenada y pendiente de la curva de demanda (B &lt; 0)</dd>
+</dl>
+<p class="note">Dos raíces: entre ellas hay ganancia. Sin raíz real, ningún precio cubre los fijos. Con P<sub>e</sub> → Q<sub>e</sub> = Q(P<sub>e</sub>).</p></div>
+
+</div>
+</section>
+
+<!-- ====================================================== 5 COSTOS -->
+<section class="sec s6" id="costos">
+<h2>6 · Costos</h2>
+<div class="grid">
+
+<div class="fc"><h3>Costo del producto</h3>
+<div class="f">Costo del producto = MP + MOD + CIF</div>
+<dl class="ref">
+<dt>MP</dt><dd>Materia prima e insumos (con desperdicio)</dd>
+<dt>MOD</dt><dd>Mano de obra directa</dd>
+<dt>CIF</dt><dd>Gastos de fabricación de planta (MO indirecta, energía, depreciación de planta)</dd>
+</dl></div>
+
+<div class="fc"><h3>Unitarios</h3>
+<div class="f">CF<sub>u</sub> = <span class="frac"><span>CF</span><span>Q<sub>prod</sub></span></span> &nbsp;·&nbsp; CT<sub>u</sub> = CV<sub>u</sub> + CF<sub>u</sub></div>
+<dl class="ref">
+<dt>CF</dt><dd>Costo fijo total de producción</dd>
+<dt>Q<sub>prod</sub></dt><dd>Unidades producidas</dd>
+<dt>CT<sub>u</sub></dt><dd>Costo total por unidad (base del markup)</dd>
+</dl></div>
+
+<div class="fc"><h3>Costo en el flujo y en el WC</h3>
+<div class="f">CV<sub>flujo</sub> = CV<sub>u</sub> · Q<sub>vendida</sub> &nbsp;·&nbsp; CV<sub>WC</sub> = CV<sub>u</sub> · Q<sub>producida</sub></div>
+<div class="f">Stock<sub>final</sub> = Stock<sub>inicial</sub> + Producción − Venta</div>
+<p class="note">Horas extra / capacidad extra: lo más tarde posible, y el recargo solo sobre esas unidades.</p></div>
+
+<div class="fc"><h3>Desperdicio</h3>
+<div class="f">q<sub>comprada</sub> = <span class="frac"><span>q<sub>necesaria</sub></span><span>1 − d</span></span></div>
+<dl class="ref">
+<dt>q<sub>necesaria</sub></dt><dd>Unidades útiles que tienen que quedar</dd>
+<dt>d</dt><dd>% de desperdicio (no es q × (1 + d))</dd>
+</dl></div>
+
+</div>
+</section>
+
+<section class="sec s7" id="sueldos">
+<h2>7 · Sueldos, indemnizaciones y ahorros</h2>
+<div class="grid">
+
+<div class="fc"><h3>Sueldo de empleado (anual)</h3>
+<div class="f">Costo = S · 13 · (1 + CS) · N</div>
+<dl class="ref">
+<dt>S</dt><dd>Sueldo bruto mensual</dd>
+<dt>13</dt><dd>12 sueldos + SAC</dd>
+<dt>CS</dt><dd>% de cargas sociales (contribuciones). Si vienen "incluidas", no se multiplica</dd>
+<dt>N</dt><dd>Cantidad de empleados</dd>
+</dl></div>
+
+<div class="fc"><h3>Consultor / monotributista (anual)</h3>
+<div class="f">Costo = H · 12</div>
+<dl class="ref">
+<dt>H</dt><dd>Honorarios mensuales: sin SAC, sin CS, sin indemnización</dd>
+</dl></div>
+
+<div class="fc"><h3>Sueldo mensual en el WC</h3>
+<div class="f">S<sub>WC</sub> = S · <span class="frac"><span>13</span><span>12</span></span> · (1 + CS)</div>
+<p class="note">SAC prorrateado, pago a mes vencido.</p></div>
+
+<div class="fc"><h3>Comisión remunerativa</h3>
+<div class="f">Comisión = % · Venta · (1 + CS)</div>
+<p class="note">Sin SAC. Si es "no remunerativa", sin CS.</p></div>
+
+<div class="fc"><h3>Indemnización</h3>
+<div class="f">Indem. = S<sub>mayor</sub> · Años de antigüedad · N</div>
+<dl class="ref">
+<dt>S<sub>mayor</sub></dt><dd>Mejor sueldo bruto mensual (sin SAC), salvo que el enunciado diga otra base</dd>
+</dl>
+<p class="note"><span class="chip eai">EAI</span> en el año del pago. No va al WC.</p></div>
+
+<div class="fc"><h3>Ahorro por despido / puesto eliminado</h3>
+<div class="f">Ahorro = S · 13 · (1 + CS) · N · <span class="frac"><span>meses</span><span>12</span></span></div>
+<dl class="ref">
+<dt>meses</dt><dd>Meses del año sin ese sueldo (12 si es todo el año)</dd>
+</dl>
+<p class="note"><span class="chip iai">IAI</span> cada año. No va al WC.</p></div>
+
+</div>
+</section>
+
+<!-- ====================================================== 6 INVERSIONES -->
+<section class="sec s8" id="inversiones">
+<h2>8 · Inversiones, depreciación y venta de activos</h2>
+<div class="grid">
+
+<div class="fc"><h3>IVA de inversiones con recupero diferido</h3>
+<div class="f">IVA = alícuota · Inversión capitalizable</div>
+<p class="note"><span class="chip enai">ENAI</span> al pagarlo · <span class="chip inai">INAI</span> en cada año de recupero. Solo si el recupero se difiere.</p></div>
+
+<div class="fc"><h3>Valor amortizable (lo que se capitaliza)</h3>
+<div class="f">VA = VO + Transporte + Instalación</div>
+<dl class="ref">
+<dt>VO</dt><dd>Valor de origen: precio de compra sin IVA</dd>
+<dt>Instalación</dt><dd>Puesta a punto, migración, implementación</dd>
+</dl>
+<p class="note"><b>Capitalizar</b> = registrar como activo (ENAI + depreciación), no como gasto del año. La desinstalación no se capitaliza: EAI.</p></div>
+
+<div class="fc"><h3>Depreciación lineal</h3>
+<div class="f">Dep<sub>anual</sub> = <span class="frac"><span>VA</span><span>VU</span></span> &nbsp;·&nbsp; DA<sub>k</sub> = Dep<sub>anual</sub> · k</div>
+<dl class="ref">
+<dt>VU</dt><dd>Vida útil (impositiva si te dan las dos)</dd>
+<dt>DA<sub>k</sub></dt><dd>Depreciación acumulada a k años de uso</dd>
+</dl>
+<p class="note">Residual contable 0. Arranca el año siguiente a la compra. Terreno no deprecia.</p></div>
+
+<div class="fc"><h3>Valor libro</h3>
+<div class="f">VL<sub>k</sub> = VA − DA<sub>k</sub> = VA · <span class="fi">(1 − <span class="frac"><span>k</span><span>VU</span></span>)</span></div>
+<dl class="ref">
+<dt>k</dt><dd>Años depreciados al momento de la venta o la baja</dd>
+</dl></div>
+
+<div class="fc"><h3>Venta de un activo</h3>
+<div class="f">Resultado gravado = V − VL &nbsp;·&nbsp; IIGG = (V − VL) · T</div>
+<dl class="ref">
+<dt>V</dt><dd>Precio de venta sin IVA (residual = reventa = rezago) → <span class="chip iai">IAI</span></dd>
+<dt>VL</dt><dd><span class="chip gnd">GND</span> + ajuste</dd>
+</dl>
+<p class="note">Sin precio → V = 0 y baja por VL al final. Si VL &gt; V, la pérdida ahorra impuesto.</p></div>
+
+<div class="fc"><h3>Valor de venta en otro año (interpolación)</h3>
+<div class="f">V<sub>k</sub> = VO − (VO − V<sub>N</sub>) · <span class="frac"><span>k</span><span>N</span></span> &nbsp;·&nbsp; V<sub>N/2</sub> = <span class="frac"><span>VO + V<sub>N</sub></span><span>2</span></span></div>
+<dl class="ref">
+<dt>VO</dt><dd>Valor de compra (sin instalación)</dd>
+<dt>V<sub>N</sub></dt><dd>Valor de venta conocido en el año N</dd>
+<dt>k</dt><dd>Años de vida del activo al venderlo</dd>
+</dl></div>
+
+<div class="fc"><h3>Desinversión parcial (X% del activo)</h3>
+<div class="f">Dep<sub>X</sub> = X · Dep<sub>anual</sub> &nbsp;·&nbsp; VL<sub>X</sub> = X · VA − Dep<sub>X</sub> · k</div>
+<div class="f">Control: ∑ Dep + ∑ VL dados de baja = VA</div>
+<dl class="ref">
+<dt>X</dt><dd>% que se desactiva (dos líneas de depreciación desde el año 1: X y 1 − X)</dd>
+<dt>k</dt><dd>Años depreciados de esa parte</dd>
+</dl></div>
+
+<div class="fc wide"><h3>Ubicación en el tiempo</h3>
+<div class="f">"A comienzo del año N" → columna N − 1 &nbsp;·&nbsp; Depreciación desde el año compra + 1</div></div>
+
+</div>
+</section>
+
+<!-- ====================================================== 7 WC -->
+<section class="sec s9" id="wc">
+<h2>9 · Working Capital</h2>
+<div class="grid">
+
+<div class="fc"><h3>Déficit acumulado máximo</h3>
+<div class="f">Saldo<sub>m</sub> = Cobros<sub>m</sub> − Pagos<sub>m</sub></div>
+<div class="f">Acum<sub>m</sub> = Acum<sub>m−1</sub> + Saldo<sub>m</sub> &nbsp;·&nbsp; WC<sub>1</sub> = | mín Acum<sub>m</sub> |</div>
+<dl class="ref">
+<dt>m</dt><dd>Mes 0 a 12 del primer año</dd>
+<dt>Cobros<sub>m</sub></dt><dd>Venta neta cobrada ese mes según el plazo</dd>
+<dt>Pagos<sub>m</sub></dt><dd>Costos operativos pagados ese mes (CV sobre lo producido), incluida la <b>inversión comercial y las comisiones</b></dd>
+</dl>
+<p class="note">Si el acumulado nunca es negativo → WC = 0.</p></div>
+
+<div class="fc"><h3>Plazos → mes</h3>
+<table>
+<tr><th>Plazo</th><th>Mes de cobro / pago</th></tr>
+<tr><td>Contado</td><td class="m">m + 0</td></tr>
+<tr><td>A 30 días · mes vencido</td><td class="m">m + 1</td></tr>
+<tr><td>A 60 días</td><td class="m">m + 2</td></tr>
+<tr><td>A 90 días</td><td class="m">m + 3</td></tr>
+<tr><td>Por adelantado</td><td class="m">m − 1 (mes 0 si es para el 1)</td></tr>
+</table>
+<p class="note">m = mes en que se vende o compra; la operación arranca en m = 1 (el mes 0 es solo para lo adelantado o el stock inicial).</p></div>
+
+<div class="fc"><h3>Meses de costo</h3>
+<div class="f">WC = Costo anual · <span class="frac"><span>meses</span><span>12</span></span></div>
+<dl class="ref">
+<dt>Costo anual</dt><dd>El que diga el enunciado (CV, CV + sueldos…)</dd>
+<dt>meses</dt><dd>Meses de cobertura pedidos</dd>
+</dl></div>
+
+<div class="fc"><h3>Días de rotación</h3>
+<div class="f">WC = <span class="frac"><span>Ventas</span><span>360</span></span>·d<sub>c</sub> + <span class="frac"><span>Costo</span><span>360</span></span>·d<sub>i</sub> − <span class="frac"><span>Compras</span><span>360</span></span>·d<sub>p</sub></div>
+<dl class="ref">
+<dt>d<sub>c</sub></dt><dd>Días de cobro a clientes</dd>
+<dt>d<sub>i</sub></dt><dd>Días de inventario</dd>
+<dt>d<sub>p</sub></dt><dd>Días de pago a proveedores</dd>
+</dl></div>
+
+<div class="fc"><h3>Variación por año</h3>
+<div class="f">WC<sub>t</sub> = WC<sub>1</sub> · <span class="frac"><span>Q<sub>t</sub></span><span>Q<sub>1</sub></span></span> &nbsp;·&nbsp; ΔWC<sub>t</sub> = WC<sub>t</sub> − WC<sub>t−1</sub></div>
+<dl class="ref">
+<dt>Q<sub>t</sub></dt><dd>Unidades del año t (producidas si hay stock)</dd>
+<dt>ΔWC<sub>t</sub></dt><dd>Se carga en la columna t − 1 (WC<sub>1</sub> en el año 0)</dd>
+</dl>
+<p class="note">ΔWC &gt; 0 → <span class="chip enai">ENAI</span> · ΔWC &lt; 0 → recupero <span class="chip inai">INAI</span>. Recupero final = WC acumulado.</p></div>
+
+<div class="fc"><h3>Recupero parcial</h3>
+<div class="f">Recupero neto = WC · r + WC · (1 − r) · T</div>
+<dl class="ref">
+<dt>WC</dt><dd>WC acumulado al final</dd>
+<dt>r</dt><dd>% que se recupera → <span class="chip iai">IAI</span></dd>
+<dt>WC (100%)</dt><dd><span class="chip gnd">GND</span> + ajuste, como un valor libro</dd>
+<dt>(1 − r)·T</dt><dd>Escudo fiscal de la parte perdida</dd>
+</dl></div>
+
+</div>
+</section>
+
+<!-- ====================================================== 8 FINANCIACIÓN Y WACC -->
+<section class="sec s10" id="financiacion">
+<h2>10 · Préstamos</h2>
+<div class="grid">
+
+<div class="fc wide"><h3>Fila por fila (todos los sistemas)</h3>
+<div class="f">I<sub>t</sub> = S<sub>t−1</sub> · i &nbsp;·&nbsp; C<sub>t</sub> = A<sub>t</sub> + I<sub>t</sub> &nbsp;·&nbsp; S<sub>t</sub> = S<sub>t−1</sub> − A<sub>t</sub> &nbsp;·&nbsp; S<sub>0</sub> = P</div>
+<dl class="ref">
+<dt>P</dt><dd>Préstamo recibido (<span class="chip inai">INAI</span> año 0), sin IVA, sobre la base que diga el enunciado</dd>
+<dt>i</dt><dd>TEA del préstamo</dd>
+<dt>S<sub>t</sub></dt><dd>Saldo de capital adeudado al final del año t</dd>
+<dt>I<sub>t</sub></dt><dd>Interés → <span class="chip eai">EAI</span></dd>
+<dt>A<sub>t</sub></dt><dd>Amortización de capital → <span class="chip enai">ENAI</span></dd>
+<dt>C<sub>t</sub></dt><dd>Cuota (nunca va entera al flujo)</dd>
+<dt>n</dt><dd>Cantidad de cuotas</dd>
+</dl></div>
+
+<div class="fc"><h3>Francés</h3>
+<div class="f">C = P · <span class="frac"><span>i · (1 + i)<sup>n</sup></span><span>(1 + i)<sup>n</sup> − 1</span></span></div>
+<div class="f">A<sub>1</sub> = C − P·i &nbsp;·&nbsp; A<sub>t</sub> = A<sub>1</sub> · (1 + i)<sup>t−1</sup></div>
+<p class="note">Cuota constante · interés ↓ · amortización ↑. Excel: =PAGO(i; n; −P)</p></div>
+
+<div class="fc"><h3>Alemán</h3>
+<div class="f">A = <span class="frac"><span>P</span><span>n</span></span> &nbsp;·&nbsp; I<sub>t</sub> = (P − A·(t − 1)) · i</div>
+<p class="note">Amortización constante · interés y cuota ↓ · menor interés total.</p></div>
+
+<div class="fc"><h3>Americano</h3>
+<div class="f">I<sub>t</sub> = P · i &nbsp;·&nbsp; A<sub>t&lt;n</sub> = 0 &nbsp;·&nbsp; A<sub>n</sub> = P</div>
+<p class="note">Solo interés; todo el capital al final · mayor interés total.</p></div>
+
+<div class="fc"><h3>Años de gracia</h3>
+<div class="f">n<sub>cuotas</sub> = Plazo − g</div>
+<div class="f">De capital: I = P · i &nbsp;·&nbsp; Capitalizada: S<sub>g</sub> = P · (1 + i)<sup>g</sup></div>
+<dl class="ref">
+<dt>g</dt><dd>Años de gracia</dd>
+<dt>S<sub>g</sub></dt><dd>Saldo al terminar la gracia si los intereses se suman al capital (base de las cuotas)</dd>
+</dl></div>
+
+<div class="fc"><h3>Apalancamiento</h3>
+<div class="f">ΔVAN = VAN<sub>accionista</sub> − VAN<sub>puro</sub></div>
+<div class="f">ΔVAN = P − <span class="fi">∑<sub>t</sub> <span class="frac"><span>I<sub>t</sub> · (1 − T) + A<sub>t</sub></span><span>(1 + WACC)<sup>t</sup></span></span></span></div>
+<div class="f">Apalanca ⇔ i · (1 − T) &lt; WACC</div>
+<dl class="ref">
+<dt>ΔVAN &gt; 0</dt><dd>El préstamo agrega valor</dd>
+<dt>i·(1 − T)</dt><dd>Costo de la deuda neto del escudo fiscal</dd>
+</dl></div>
+
+<div class="fc"><h3>TEA de varios préstamos</h3>
+<div class="f">i<sub>prom</sub> = <span class="frac"><span>∑ P<sub>j</sub> · i<sub>j</sub></span><span>∑ P<sub>j</sub></span></span></div>
+<dl class="ref">
+<dt>P<sub>j</sub>, i<sub>j</sub></dt><dd>Monto y TEA de cada préstamo (ponderar por monto, nunca promedio simple)</dd>
+</dl></div>
+
+</div>
+</section>
+
+<section class="sec s11" id="wacc">
+<h2>11 · WACC</h2>
+<div class="grid">
+
+<div class="fc wide"><h3>WACC</h3>
+<div class="f">WACC = K<sub>e</sub> · X<sub>e</sub> + K<sub>d</sub> · X<sub>d</sub> · (1 − T)</div>
+<dl class="ref">
+<dt>K<sub>e</sub></dt><dd>Costo del capital propio (CAPM, ROE o suma de riesgos)</dd>
+<dt>K<sub>d</sub></dt><dd>Costo de la deuda financiera <b>existente</b> (no el préstamo nuevo)</dd>
+<dt>X<sub>e</sub>, X<sub>d</sub></dt><dd>Proporción de capital propio y de deuda (X<sub>e</sub> + X<sub>d</sub> = 1)</dd>
+<dt>(1 − T)</dt><dd>Escudo fiscal de los intereses. Si K<sub>d</sub> ya es "neto de impuestos", no se aplica</dd>
+</dl></div>
+
+<div class="fc"><h3>K<sub>e</sub> por CAPM</h3>
+<div class="f">K<sub>e</sub> = R<sub>f</sub> + β · (R<sub>m</sub> − R<sub>f</sub>) + RP</div>
+<dl class="ref">
+<dt>R<sub>f</sub></dt><dd>Tasa libre de riesgo (bono del Tesoro de EE.UU.)</dd>
+<dt>R<sub>m</sub></dt><dd>Rendimiento esperado del mercado</dd>
+<dt>R<sub>m</sub> − R<sub>f</sub></dt><dd>Prima por riesgo de mercado</dd>
+<dt>β</dt><dd>Riesgo no diversificable de la empresa (de su sector)</dd>
+<dt>RP</dt><dd>Riesgo país: se suma (100 pb = 1%)</dd>
+</dl>
+<div class="f">β = tan(α)</div>
+<dl class="ref">
+<dt>α</dt><dd>Ángulo de la recta acción vs. mercado (pendiente = β). 45° → β = 1</dd>
+</dl>
+<p class="note">35° → β = tan 35° = 0,7002 (no 35/90). Excel: <code>=TAN(RADIANES(35))</code>.</p></div>
+
+<div class="fc"><h3>Otras formas de K<sub>e</sub> y RP</h3>
+<div class="f">K<sub>e</sub> = ROE = <span class="frac"><span>Utilidad neta</span><span>Patrimonio neto</span></span></div>
+<div class="f">K<sub>e</sub> = R<sub>f</sub> + RP + R<sub>sector</sub> + R<sub>empresa</sub></div>
+<div class="f">RP = r<sub>bono local</sub> − R<sub>f</sub></div>
+<p class="note">ROE si no cotiza · suma de riesgos si es una empresa nueva.</p></div>
+
+<div class="fc"><h3>K<sub>d</sub> ponderado</h3>
+<div class="f">K<sub>d</sub> = <span class="frac"><span>∑ D<sub>j</sub> · k<sub>j</sub></span><span>∑ D<sub>j</sub></span></span></div>
+<dl class="ref">
+<dt>D<sub>j</sub></dt><dd>Monto de cada deuda financiera (sin proveedores)</dd>
+<dt>k<sub>j</sub></dt><dd>Su tasa, en TEA</dd>
+</dl></div>
+
+<div class="fc"><h3>Proporciones</h3>
+<div class="f">X<sub>e</sub> = <span class="frac"><span>E</span><span>E + D</span></span> &nbsp;·&nbsp; X<sub>d</sub> = <span class="frac"><span>D</span><span>E + D</span></span> = <span class="frac"><span>D/PN</span><span>1 + D/PN</span></span></div>
+<dl class="ref">
+<dt>E</dt><dd>Capital propio (a valor de mercado si lo hay; si no, PN)</dd>
+<dt>D</dt><dd>Deuda financiera</dd>
+<dt>D/PN</dt><dd>Relación deuda / patrimonio</dd>
+</dl></div>
+
+</div>
+</section>
+
+<!-- ====================================================== 9 QUEBRANTO -->
+<section class="sec s12" id="quebranto">
+<h2>12 · Quebranto impositivo: cómo se resuelve</h2>
+<div class="grid">
+
+<div class="fc wide"><h3>Referencia de carga (solo si la <u>empresa</u> proyecta pérdida ese año)</h3>
+<div class="f">Año q: &nbsp;IIGG<sub>q</sub> = 0</div>
+<div class="f">Año q+1: &nbsp;Base<sub>q+1</sub> = UAI<sub>q+1</sub> + UAI<sub>q</sub> &nbsp;·&nbsp; IIGG<sub>q+1</sub> = Base<sub>q+1</sub> · T</div>
+<div class="f">Efecto del ajuste en la caja del año q+1 = −UAI<sub>q</sub></div>
+<dl class="ref">
+<dt>q</dt><dd>Año en que la empresa está en quebranto</dd>
+<dt>UAI<sub>q</sub></dt><dd>UAI <b>del proyecto</b> en ese año (no la utilidad neta)</dd>
+<dt>UAI<sub>q</sub> &gt; 0</dt><dd>Suma a la base del año siguiente → más IIGG: es un <b>egreso</b> (impuesto postergado)</dd>
+<dt>UAI<sub>q</sub> &lt; 0</dt><dd>Resta a la base del año siguiente → menos IIGG: es un <b>ahorro</b> que llega un año tarde</dd>
+<dt>GND<sub>q+1</sub></dt><dd>Donde se carga UAI<sub>q</sub>. En una planilla donde la fila GND se resta, la celda va con −UAI<sub>q</sub></dd>
+<dt>Ajuste</dt><dd>Mismo importe con efecto contrario, porque ese año no se movió plata</dd>
+</dl></div>
+
+<div class="fc"><h3>Método alternativo (equivalente)</h3>
+<div class="f">IIGG<sub>q+1</sub> = UAI<sub>q+1</sub> · T + UAI<sub>q</sub> · T</div>
+<dl class="ref">
+<dt>UAI<sub>q</sub>·T</dt><dd>Crédito (o débito) fiscal trasladado, directo sobre el impuesto</dd>
+</dl></div>
+
+<div class="fc"><h3>Varios años seguidos</h3>
+<div class="f">Trasladado = ∑ UAI<sub>q</sub> → primer año en que la empresa gana</div>
+<p class="note">En el último año del horizonte: IIGG = 0 y no se traslada (queda fuera).</p></div>
+
+</div>
+</section>
+
+</div>
+<script>
+(function(){
+  var side=document.getElementById('side');
+  [].forEach.call(document.querySelectorAll('section.sec'),function(s,i){
+    var a=document.createElement('a');a.href='#'+s.id;
+    a.innerHTML='<span class="dot" style="background:var(--s'+(i+1)+')"></span>'+s.querySelector('h2').textContent;
+    side.appendChild(a);
+  });
+})();
+</script>
+</body>
+</html>

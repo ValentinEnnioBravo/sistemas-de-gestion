@@ -40,6 +40,48 @@ Para la **evaluación** se pone igual: si mañana *"la tía"* que te prestaba el
 >
 > **Criterio a usar (el último): NO va al WC.** La resolución de Bielsa de la cátedra lo incluye, pero Jorge dijo que no la va a defender. Ver [[13 Capital de trabajo (Working Capital)]].
 
+### Con proyecto vs. sin proyecto: la receta para un solo flujo
+
+Cuando el proyecto **reemplaza** algo que ya existe (Recuperatorio Farmaplus: sistema viejo vs. plataforma en la nube), no hace falta armar dos flujos y restar los VAN. Se arma **uno solo incremental**: [Consulta Claude 1/12]
+
+$$\text{Flujo incremental} = \text{Flujo con proyecto} - \text{Flujo sin proyecto}$$
+
+| El concepto está… | En el incremental |
+|---|---|
+| Solo **con** proyecto | Con su signo (nube, DevOps, logística, venta de los servidores) |
+| Solo **sin** proyecto | Con el signo **invertido** (licencia vieja → ahorro IAI; depreciación pendiente del servidor viejo → GND que **suma**) |
+| En los dos, igual | Se cancela: no va (los 3 empleados que se quedan) |
+| En los dos, distinto | La diferencia |
+
+- **No importa si hay "decisiones" en el medio**: cada escenario es completo con sus decisiones (vender o seguir usando el servidor). Contás los dos y restás.
+- **El tipo de fila se mantiene al invertir el signo**: un EAI que desaparece es **IAI**; un ENAI, **INAI**. Afecto o no afecto depende de si pasa por resultados, no del signo.
+- Ejemplo: el servidor viejo (VL 72.000, 36.000/año, le quedan 2 años) → venta 90.000 (IAI) + VL 72.000 (GND) en el año 0 **y** +36.000 de GND en los años 1 y 2 (el escudo que se pierde). Control: 2 × 36.000 = 72.000. → ⚠️ [[Dudas abiertas para consultar]] #35
+
+### Erosión de ventas (canibalización)
+
+*"El 40% de los pedidos online corresponden a clientes que hoy ya compran lo mismo en el mostrador."* [Consulta Claude 1/12]
+- No necesitás las ventas totales del mostrador: aparecen en los dos escenarios y se cancelan. Solo importa **lo que se mueve** de un canal al otro.
+- **Venta y CMV**: solo el **60%** es incremental.
+- **Costos propios del canal nuevo** (logística, comisión de la plataforma): sobre el **100%** de los pedidos. Esos clientes antes compraban sin ese costo. La erosión pega dos veces: no hay margen nuevo **y** hay costos nuevos.
+
+### Dos alternativas del mismo proyecto: ¿diferencial o dos flujos?
+
+Recuperatorio 2023: el proyecto se hace sí o sí, y hay que elegir entre seguir con la máquina vieja y reemplazarla en el año 3 (A), o comprar una nueva en el año 0 (B). [Consulta Claude 02/12]
+
+| Planteo | Qué entra | Qué responde |
+|---|---|---|
+| **Un flujo diferencial (B − A)** | Solo lo que cambia: máquinas, depreciación, VL, reventa, préstamos, IVA. Lo común (**ventas, MP, fijos, despido, WC**) se cancela | ¿**Cuál** alternativa conviene? |
+| **Dos flujos completos** | Todo, en los dos (el despido y las ventas también) | ¿Cuál conviene **y** si el proyecto conviene |
+
+- Con el diferencial **no tenés el VAN del proyecto**, ni la venta neta, ni podés medir el **apalancamiento** (eso es VAN accionista − VAN puro **de una misma alternativa**, ver [[16 VAN puro vs VAN del accionista - apalancamiento]]).
+- Si piden "evaluar las 2 alternativas" → **dos flujos completos**. Práctico: armás uno y en la copia cambiás solo las filas de la máquina.
+- Lo común suma igual en las dos y no cambia cuál gana. Ojo: la **IIGG** no se cancela del todo si la depreciación o los intereses cambian la utilidad (o el quebranto).
+- Es el mismo razonamiento que "con proyecto − sin proyecto": el diferencial es la resta de los dos escenarios. → ⚠️ [[Dudas abiertas para consultar]] #39
+
+### Espacio que el proyecto libera
+
+Es el espejo del costo de oportunidad. Si el proyecto **libera** un espacio propio y hay una oferta concreta (Farmaplus: datacenter vacío, laboratorio que paga 1.500/mes), el alquiler es **IAI**. Va **una sola vez**: no se suma además un costo de oportunidad, porque es la misma plata. Supuesto: *"se acepta la oferta"*. [Consulta Claude 1/12]
+
 ## 3. Recursos que la empresa ya tiene
 
 | Situación | Tratamiento | Fuente |

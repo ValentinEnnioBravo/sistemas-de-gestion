@@ -24,7 +24,7 @@ Es la plata que hay que poner para que **el negocio gire solo** hasta que lo que
 | Costos variables (MP, MOD, insumos) | **Depreciaciones** y VL |
 | Costos fijos de **todas** las áreas (planta, admin, marketing) | **Venta de activos** (máquinas) |
 | Sueldos (prorrateados con SAC: × 13 / 12) | **Ahorros** por despidos |
-| Comisiones, regalías, gastos comerciales | **Indemnizaciones** del año 0 |
+| Comisiones (+ sus CS), regalías, gastos comerciales, **inversión comercial / marketing (% de la venta)**: se olvidan seguido [Consulta Claude 02/12] | **Indemnizaciones** del año 0 |
 | Pagos adelantados (en la columna de contado) | **Costo de oportunidad** (criterio final, ver ⚠️) |
 | | Pagos del año 0 (licencia del ej 51 pagada en el año 0) |
 
@@ -52,6 +52,17 @@ Fuentes: [Clase 25/09] [Clase 16/10] [Clase 20/10] [Clase 23/10].
 3. **Egresos**: cada costo en el mes en que se **paga** (contado, 30, 60 días).
 4. **Saldo** del mes = ingresos − egresos.
 5. **Saldo acumulado** mes a mes.
+> [!important] Plazos → mes: la operación arranca en m = 1
+> Mes de pago o cobro = **mes en que se devenga + días / 30**. El **mes 0** es antes de operar: solo lo **adelantado** (o un stock inicial).
+> | Plazo | Devengado en *m* | Primera venta/compra (mes 1) |
+> |---|---|---|
+> | Por adelantado | *m* − 1 | Mes 0 |
+> | Contado | *m* | Mes 1 |
+> | 30 días / mes vencido | *m* + 1 | Mes 2 |
+> | 60 días | *m* + 2 | Mes 3 |
+>
+> Parcial 2026 1er cuatri: MP a 60 días comprada en el mes 1 → **mes 3** (no el 2). El máximo déficit cae en el mes 2: ya se pagan los costos a mes vencido y solo entró el 10% a 30 días. [Consulta Claude 02/12]
+
 6. **WC = el máximo déficit acumulado** (el acumulado más negativo). **Mirá los 12 meses**: *"no hay que festejar el término del partido"* cuando da positivo un mes. [Clase 25/09]
 
 > [!example] Bielsa (ej 46) · versión que hizo Jorge en [Clase 25/09] (verificada)
@@ -150,6 +161,28 @@ En el WC el **costo variable** se calcula sobre lo **producido**. La venta, los 
 | Pago adelantado | En la columna **contado** (o el mes anterior) | [Clase 20/10] |
 | Puede haber **recupero a mitad** de proyecto y después reinversión | Sí, si baja la demanda | [Consulta 02/10] |
 
+### Recuperatorio Farmaplus: WC de un canal nuevo con stock [Consulta Claude 2/12]
+
+**Qué entra.** La consigna pide el WC **del canal online** → solo lo del canal: venta (cobrada a 48 h, comisión descontada), mercadería, stock inicial, logística, comisión, atención al cliente, marketing. **Afuera**: nube, DevOps y base de datos (son de la plataforma, que reemplaza un sistema de una empresa en marcha); licencia y soporte viejos (se **ahorran**, y los ahorros no entran); alquiler del datacenter. Haberlos metido daba un saldo mensual negativo para siempre: déficit infinito.
+
+**Base.** Con canibalización hay dos lecturas, y las dos valen si son coherentes y van escritas:
+- **Incremental** (la de la planilla): venta, mercadería y stock al **60%**; logística y comisión al **100%** (las genera todo pedido). WC₁ = **74.400**.
+- **Del canal completo**: todo al 100% (el depósito tiene stock para todos los pedidos). WC₁ ≈ 85.250.
+- ❌ Mezclar: venta al 60% con logística al 60% (tomada de la fila incremental del FF).
+
+**Cuadro (base incremental, año 1).** Mes 0: stock inicial 71.400 (a **costo**, no a precio de venta) + marketing 3.000 (se paga al inicio del mes) = **−74.400**. Mes 1: +105.000 − 71.400 (reposición) − 14.000 − 5.250 − 3.000 = +11.350 (atención todavía no: es a mes vencido). Mes 2 en adelante: +5.890. **Máximo déficit = mes 0.**
+
+**Años siguientes**: WCₜ = 74.400 × Qₜ / 7.000 → ΔWC sobre el **acumulado** × crecimiento del año siguiente (20%). Recupero en el año 5 = **154.274**.
+
+**Si los proveedores dan 30 días** (consigna d): el stock y las reposiciones se pagan con lo cobrado → el acumulado casi no da negativo. Solo queda el marketing pagado por adelantado. WC ≈ 0 y mejora el VAN.
+
+> [!warning] Errores que tuve en el cuadro
+> - Stock inicial con signo **positivo** (`=-N10`): se cancelaba con la compra y el WC quedaba sin stock.
+> - Mes 0 con stock inicial **y** compra de mercadería: 13 compras para 12 meses de venta.
+> - Acumulado `=+Q12` (copia el anterior sin sumar el saldo del mes): quedaba clavado.
+> - ΔWC calculado sobre la variación anterior (`=N24*P26`) y no sobre el acumulado (`=Q24*P26`).
+> - Sueldos a mes vencido puestos en el mes 0.
+
 ## 7. Recupero parcial con efecto impositivo
 
 > Ej 39: "se espera recuperar un **80%** una vez concluido el proyecto".
@@ -168,8 +201,13 @@ Se trata como una **venta de activo**: lo recuperado es IAI y el WC total es el 
 
 Fórmula directa: $\text{Recupero neto} = WC \cdot r + WC \cdot (1 - r) \cdot T$
 
-> [!warning] ⚠️ Consultar
-> Esta mecánica viene del [Resumen amigo] y de la planilla; no se trató en las clases grabadas. Tampoco está claro si al flujo principal va el 80% bruto (y el efecto impositivo por separado) o el neto (82.000). Confirmalo.
+> [!success] ✅ Confirmado por la resolución del Parcial (AdManager, recupero del 70%)
+> En el año 5, el profe carga tres líneas:
+> - **IAI**: el 70% del WC acumulado (+1.166,67).
+> - **GND**: el 100% del WC acumulado como "valor de libro" (−1.666,67).
+> - **Ajuste del GND**: el mismo 100% (+1.666,67).
+>
+> No carga el neto en una sola línea. El WC acumulado es la suma de los incrementos, que crecen con la cartera: 500 + 333 + 333 + 278 + 222 = 1.666,67. [Resolución Parcial] [Resumen amigo] [Consulta Claude 1/12]
 
 ## 8. Ideas para "minimizar el capital de trabajo" (ej 43.2)
 Cobrar antes (más contado), pagar más tarde a proveedores, producir lo justo (menos stock). Todo sale del mecanismo de arriba. [Clase 25/09] [Clase 20/10]

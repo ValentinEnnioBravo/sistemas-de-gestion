@@ -27,6 +27,9 @@ Aparece en Bielsa (46), Toldo (45), Polo (48), pipeta (43), yogur (44), pozo (38
 
 *"La lógica siempre es: cuanto más adelante puedas patear los costos, maximizás el VAN por la tasa de descuento."* [Consulta 02/10]
 
+> [!important] Lo mismo con las horas extra
+> Si la capacidad extra se paga (horas extra, turno adicional), se usa **lo más tarde posible**: primero la capacidad ociosa normal para stockear, y las horas extra en el año en que hacen falta. [Consulta Claude 02/12]
+
 ### Toldo (ej 45): capacidad 200.000
 
 | | Año 1 | Año 2 | Año 3 | Año 4 | Año 5 |
@@ -47,6 +50,22 @@ Faltan 100.000 para el año 3. El año 2 aporta lo máximo (80.000) y el año 1 
 | Stock acumulado (B) | 10.000 | 30.000 | 30.000 | 10.000 | 0 |
 
 En B el stock alcanza hasta el año 4. Para el año 5 faltan 20.000 → el 2º telar se compra **a comienzo del año 5 (columna 4)**. [Clase 25/09] [Planilla amigo, Bielsa v2]
+
+### Parcial 2026 1er cuatri: horas extra en vez de máquina
+
+Capacidad 10.000 sensores/año con la MOD planificada; hasta 14.000 pagando horas extra a USD 120 la hora (normal: 60). *"Optimizar los stocks y quedar con stock final en cero al 5to año."*
+
+| | Año 1 | Año 2 | Año 3 | Año 4 | Año 5 |
+|---|---:|---:|---:|---:|---:|
+| Demanda | 9.000 | 10.000 | 11.000 | 12.000 | 14.000 |
+| Producción | 10.000 | 10.000 | 10.000 | 12.000 | 14.000 |
+| Stock | 1.000 | 1.000 | 0 | 0 | 0 |
+| Con horas extra | | | | 2.000 | 4.000 |
+
+- Capacidad total 50.000 < demanda 56.000 → 6.000 con horas extra sí o sí. El stock del año 1 cubre el año 3.
+- Horas extra **lo más tarde posible**: ❌ producir 14.000 en el año 4 para stockear el 5 (adelanta el costo).
+- El costo extra va **solo** sobre los sensores con horas extra: 0,2 h × (120 − 60) = 12 c/u. ❌ CVU con MOD a 24 para todos los vendidos.
+- [Consulta Claude 02/12]
 
 ## 3. Qué cambia en cada parte del flujo
 

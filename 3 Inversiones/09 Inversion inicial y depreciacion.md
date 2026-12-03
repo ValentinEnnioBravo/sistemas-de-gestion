@@ -32,6 +32,11 @@ $$\text{Depreciación anual} = \frac{\text{Valor amortizable}}{\text{Vida útil}
 - Si la vida útil es **mayor** que el horizonte, al final queda **valor libro** → [[10 Venta de activos y valor residual]].
 - Si la vida útil es **menor** que el horizonte, deja de depreciarse cuando termina (y hay que ver si se reemplaza; ej 18B).
 
+> [!important] Vida útil impositiva vs. técnica: se deprecia con la impositiva
+> Recuperatorio Farmaplus: picking *"se deprecia en 4 años según las normas impositivas; su vida útil técnica es de 8 años"*. [Consulta Claude 1/12]
+> - La depreciación está en el flujo **solo por el escudo fiscal**, y el impuesto se calcula con la norma impositiva → **4 años** (10.000/año, años 1 a 4; nada en el año 5).
+> - La vida técnica (8) dice que el equipo **sigue andando** en el año 5: por eso tiene valor de venta (30% del VO = 12.000), con **VL = 0** → toda la venta es ganancia.
+
 ### Ejemplo base
 
 Máquina \$10.000.000 + instalación \$1.000.000 + transporte \$500.000 · vida útil 5 años.
@@ -70,6 +75,18 @@ Máquina \$10.000.000 + instalación \$1.000.000 + transporte \$500.000 · vida 
 
 > [!tip] Cuidado con la palabra "inversión"
 > *"Recursos humanos dice 'vamos a invertir en nuestra gente': capacitación, las tortas de cumpleaños, la caja navideña… En verdad es egreso afecto a impuestos."* [Clase 23/10]
+
+> [!important] "Capitalizar" un costo = activarlo
+> **Capitalizar** (o **activar**) es registrar un costo como **activo** y no como gasto del ejercicio. [Consulta Claude 1/12]
+>
+> | | Capitalizar (activar) | Gasto del ejercicio |
+> |---|---|---|
+> | Fila del flujo | **ENAI** (inversión) | **EAI** |
+> | Impuesto | Se reparte en los años vía **depreciación** (GND) | Todo en el año en que se gasta |
+>
+> - Lo que gastás para dejar el activo listo para usar (instalación, migración de datos, implementación) se capitaliza **junto con** el activo y se deprecia con él.
+> - Recuperatorio Farmaplus: el enunciado pone los dos casos juntos. Migración + implementación *"se capitalizan junto con el software"*, y la capacitación *"es un gasto del ejercicio"*.
+> - ⚠️ No confundir con **"tasa capitalizable"**, que habla de intereses (TNA → TEA, [[03 Tasas de interés]]).
 
 ### Licencias con calendario de pago (ej 51)
 

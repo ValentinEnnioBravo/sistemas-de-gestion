@@ -90,6 +90,13 @@ Una línea por región o canal (ej 48 Polo: AMBA y Córdoba, mayoristas y superm
 > [!note] Bielsista: cuándo sí importaría el IVA
 > Solo cuando entre el IVA compra y el IVA venta pasa **más de un año** (fabricar un barco, un edificio, una película): ahí podría ir como INAI/ENAI por el diferimiento. *"Es muy border y dudo que vaya a entrar."* [Clase 20/10] [Consulta 02/10]
 
+> [!important] Recuperatorio Farmaplus: el caso "border" entró
+> *"El IVA de las inversiones (21%) se paga en el año 0… ese crédito fiscal se recupera en cinco partes iguales, una por año."* [Consulta Claude 1/12]
+> - Si el enunciado te da el **calendario** del recupero, el IVA **va al flujo**: el pasamanos ya no da cero, porque pagás hoy y recuperás en 5 años.
+> - **ENAI** en el año 0 (21% × inversiones) e **INAI** en cada año del recupero. Abajo de la línea las dos: no es gasto, no deprecia, no paga IIGG.
+> - **Base: solo las inversiones** (lo que se capitaliza). La capacitación es gasto y no entra. Cuidado con el `SUM()`: en la planilla el rango tomó capacitación, UAI, IIGG y UN, y daba 127.890 en vez de **107.100** (21% × 510.000).
+> - Supuesto escrito: *"Se incluye el IVA de las inversiones porque su recupero se difiere 5 años."* → ⚠️ [[Dudas abiertas para consultar]] #37
+
 ## 5. Ventas perdidas por falta de capacidad
 
 Si no tenés capacidad, **no ponés la venta** (*"no puedo vender lo que no tengo"*). En un análisis incremental, la venta perdida vale el **margen** (venta − costo total unitario), no la venta entera. [Clase 16/10] → [[12 Capacidad - cuándo comprar la máquina o stockear]]

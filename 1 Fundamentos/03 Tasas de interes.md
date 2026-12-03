@@ -69,6 +69,13 @@ $$i_{(w)} = \left(1 + J_{(t)} \cdot \frac{t}{u_t}\right)^{w/t} - 1$$
 > - **"25% anual es mejor que 24% mensual porque 25 > 24" es FALSO**: 24% capitalizable mensual da 26,8% efectiva (ej 3).
 > - Siempre comparar **en efectiva**, nunca en nominal.
 
+> [!note] TNA sin período de capitalización (Parcial 2026 1er cuatri)
+> *"Préstamo de cuota constante con una tasa nominal anual del 20%"*: no dice cada cuánto capitaliza.
+> - Supuesto: **m = período de la cuota**. Flujo anual → **m = 1** → TEA = TNA = 20%.
+> - ❌ "Sin capitalización → m = 12": m = 12 es **suponer** capitalización mensual (TEA 21,94%), no el caso por defecto.
+> - Escribir el supuesto y mencionar la alternativa mensual. Mismo criterio que el ej 42 (tasas sin capitalización = efectivas anuales).
+> [Consulta Claude 02/12] → ⚠️ [[Dudas abiertas para consultar]] #43
+
 ## 4. Valor presente (para mover plata en el tiempo)
 
 $$VP = \frac{VF}{(1+i)^n}$$

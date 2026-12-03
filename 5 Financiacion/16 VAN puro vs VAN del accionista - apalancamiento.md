@@ -49,6 +49,14 @@ $$\Delta VAN = VAN_{accionista} - VAN_{puro}$$
 > [!example] Bielsa en clase [Clase 25/09]
 > Con el préstamo al **79,59%** (WACC ≈ 35%), el VAN puro le gana al del accionista: no apalanca. Jorge bajó la tasa al **20%** (< WACC) y el VAN del accionista pasó a ser mayor: **apalanca**. El WACC con el que se descuenta **no cambió**.
 
+> [!warning] Con dos alternativas: el apalancamiento se mide dentro de una [Consulta Claude 02/12]
+> ΔVAN = accionista − puro **de la misma alternativa** (la elegida). El flujo diferencial entre alternativas (B − A) no sirve: el préstamo aparece como "préstamo de B − préstamo de A", que no dice si endeudarse conviene. → [[01 Proyecto y flujo incremental]]
+
+> [!note] Crédito **no reembolsable** del gobierno [Consulta Claude 02/12]
+> No es deuda: no tiene interés ni amortización, no genera escudo fiscal ni apalancamiento. El apalancamiento se analiza con el préstamo del banco. Supuesto: el subsidio va (INAI) en el flujo puro **y** en el del accionista. → ⚠️ [[Dudas abiertas para consultar]] #40
+>
+> Recuperatorio 2023: TEA del banco = (1 + 0,58/2)² − 1 = **66,4%** vs WACC ≈ 19,5% → casi seguro **no apalanca** (confirmar con ΔVAN).
+
 ## 3. Cuándo no se consigue financiación barata (ej 28)
 Con **riesgo crediticio** alto, o si ya hay mucha más deuda que capital propio, el préstamo sale caro y se pierde el apalancamiento. [Guía ej 28]
 

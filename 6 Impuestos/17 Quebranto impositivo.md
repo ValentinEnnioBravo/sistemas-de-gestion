@@ -69,6 +69,26 @@ Porque tu UAI es **parte** del resultado total de la empresa, que es lo que se t
 >
 > El quebranto que se traslada es **−930**, que ya incluye nuestro +30. Si no lo llevaras, la empresa trasladaría −1.000 (más quebranto del que tiene) y el auditor no lo firmaría. Por eso tu +30 tiene que aparecer al año siguiente sumando a la base.
 
+## 3 bis. Resumen en mis palabras (después del ej 51)
+
+**¿Cuándo hay quebranto?** Cuando el enunciado dice que **la empresa** proyecta pérdidas, por ejemplo en el primer año. Es el resultado de **toda la empresa**: depende de todos los negocios y proyectos que tenga, no solo del nuestro (ver el Excel de Jorge en §3).
+
+**¿Por qué?**
+- La empresa **pierde plata en su conjunto** ese año → no paga IIGG, y tampoco paga el de **este** proyecto. Por eso el IIGG del año de quebranto es **0**.
+- Si **este proyecto** ganó, esa ganancia achica el quebranto que la empresa declara. Al año siguiente la empresa tiene menos pérdida para descontar → **sumás** esa ganancia a la base y **pagás** el IIGG.
+- Si **este proyecto** perdió, agranda el quebranto → al año siguiente **restás** esa pérdida de la base y **pagás menos** IIGG.
+
+**¿Cómo lo cargo?** En el año siguiente, como **GND**:
+
+| UAI del proyecto en el año de quebranto | Efecto en la base del año siguiente | Cómo lo cargo en una fila de GND **que se resta** | Ajuste |
+|---|---|---|---|
+| **Positiva** | **Suma** | Con signo **negativo** (un "gasto negativo"): − (−X) = +X | **Resta** X |
+| **Negativa** | **Resta** | Con signo **positivo** (un gasto común): − (+X) = −X | **Suma** X |
+
+- El **ajuste siempre tiene el efecto contrario** al GND: si el GND sumó a la base, el ajuste resta de la caja, y al revés. Así el flujo no cuenta plata que no se movió.
+- En una planilla donde el bloque de GND **se resta** y el de ajustes **se suma**, la celda del GND y la del ajuste terminan con el **mismo número y el mismo signo** (por el "− −"). Ej 51: GND año 2 = −102.548.182 y ajuste año 2 = −102.548.182.
+- La tabla de §2 (UAI positiva → GND **+**) habla del **efecto en la base**, no del signo con que se carga la celda. Fijate cómo suma tu planilla.
+
 ## 4. Errores que hay que evitar
 
 - Calcular IIGG en el año de quebranto porque el proyecto da positivo.
