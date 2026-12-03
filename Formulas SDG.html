@@ -95,28 +95,32 @@ nav.side{display:none}
   .f{font-size:15px}
 }
 
-/* papel */
-@page{size:A4;margin:9mm}
+/* papel: cheatsheet denso, el contenido corre en columnas */
+@page{size:A4;margin:4mm}
 @media print{
   html{scroll-behavior:auto}
-  body{display:block;background:#fff;font:9.5px/1.4 var(--font-body)}
+  body{display:block;background:#fff;font:6.6px/1.17 var(--font-body)}
   nav.side{display:none!important}
-  .cover{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;border-bottom:2px solid var(--ink);padding-bottom:5px;margin-bottom:8px}
-  h1{font-size:18px}
-  .toc{display:flex;flex-wrap:wrap;gap:3px;font-size:8px}
-  .toc span{padding:1px 5px;border-radius:9px;color:#fff;font-weight:600}
-  section.sec{border:0;border-radius:0;padding:0;margin:0 0 8px}
-  h2{font-size:14px;margin:4px 0 6px;break-after:avoid}
-  h2::before{width:28px;height:3px;margin-bottom:5px}
-  h3{font-size:10.5px;margin-bottom:4px}
-  .grid{grid-template-columns:1fr 1fr 1fr;gap:5px}
-  .fc{padding:6px 8px;border-radius:6px;break-inside:avoid}
-  .f{font-size:12px;padding:5px 8px;margin-bottom:5px;border-radius:5px;white-space:normal}
-  dl.ref{font-size:9px;gap:1px 8px}
-  dl.ref dt{font-size:10px}
-  table{font-size:9px} th{font-size:7.5px} th,td{padding:2px 4px} td.m{font-size:10px}
-  .chip{font-size:7.5px;padding:0 4px}
-  .warn,.note{font-size:8.5px;padding:3px 6px;margin-top:4px}
+  .page{column-count:4;column-gap:2.2mm;column-rule:.3px solid #c9ced8;padding:0;max-width:none}
+  .cover{display:block;border-bottom:1px solid var(--ink);padding-bottom:1px;margin-bottom:2px;break-inside:avoid}
+  .cover .muted,.toc{display:none!important}
+  h1{font-size:9px;letter-spacing:0}
+  section.sec{display:block;border:0;border-radius:0;padding:0;margin:0 0 2px;background:none}
+  h2{font-size:7.6px;margin:2px 0 1px;padding:.5px 3px;color:#fff;background:var(--sc);border-radius:2px;letter-spacing:0;break-after:avoid}
+  h2::before{display:none}
+  h3{font-size:6.8px;margin:0 0 .5px;color:var(--sc)}
+  .grid{display:block}
+  .fc{border:0;border-bottom:.3px solid var(--line);border-radius:0;padding:.5px 0 1px;margin:0;break-inside:avoid}
+  .f{font-size:7.4px;padding:0 2px;margin:0 0 .5px;border-radius:2px;white-space:normal;text-align:left;overflow:visible}
+  .f + .f{margin-top:0}
+  .frac>span{padding:0 2px;line-height:1.15}
+  dl.ref{font-size:6.3px;gap:0 3px;line-height:1.13}
+  dl.ref dt{font-size:6.6px}
+  table{font-size:6.2px} th{font-size:5.6px;letter-spacing:0} th,td{padding:.3px 1.5px} td.m{font-size:6.6px}
+  .chip{font-size:5.6px;padding:0 2px;line-height:1.4}
+  .warn,.note{font-size:6.2px;padding:0;margin:.5px 0 0;background:none}
+  .warn{color:var(--warn);font-weight:500}
+  p{margin:0 0 1px}
 }
 </style>
 </head>
