@@ -95,32 +95,37 @@ nav.side{display:none}
   .f{font-size:15px}
 }
 
-/* papel: cheatsheet denso, el contenido corre en columnas */
+/* papel: blanco y negro, 3 páginas */
 @page{size:A4;margin:6mm}
 @media print{
+  :root{--ink:#000;--muted:#333;--faint:#555;--line:#999;--soft:#fff;--accent:#000;--warn:#000;--sc:#000;
+    --iai:#000;--eai:#000;--gnd:#000;--inai:#000;--enai:#000}
   html{scroll-behavior:auto}
-  body{display:block;background:#fff;font:13.88px/1.17 var(--font-body)}
+  body{display:block;background:#fff;color:#000;font:10.00px/1.3 var(--font-body)}
   nav.side{display:none!important}
-  .page{column-count:3;column-gap:2.2mm;column-rule:.3px solid #c9ced8;padding:0;max-width:none}
-  .cover{display:block;border-bottom:1px solid var(--ink);padding-bottom:1px;margin-bottom:2px;break-inside:avoid}
+  .page{column-count:3;column-gap:4mm;column-rule:.5px solid #000;padding:0;max-width:none}
+  .cover{display:block;border-bottom:1.5px solid #000;padding-bottom:2px;margin-bottom:5px;break-inside:avoid}
   .cover .muted,.toc{display:none!important}
-  h1{font-size:13.05px;letter-spacing:0}
-  section.sec{display:block;border:0;border-radius:0;padding:0;margin:0 0 2px;background:none}
-  h2{font-size:11.02px;margin:2px 0 1px;padding:.5px 3px;color:#fff;background:var(--sc);border-radius:2px;letter-spacing:0;break-after:avoid}
+  h1{font-size:16.00px;letter-spacing:0}
+  section.sec{display:block;border:0;border-radius:0;padding:0;margin:0 0 6px;background:none}
+  h2{font-size:13.00px;margin:6px 0 4px;padding:0 0 1px;color:#000;background:none;border-bottom:1.5px solid #000;text-transform:uppercase;letter-spacing:.02em;break-after:avoid;break-inside:avoid}
   h2::before{display:none}
-  h3{font-size:9.86px;margin:0 0 .5px;color:var(--sc)}
+  h3{font-size:10.80px;margin:0 0 2px;color:#000;font-weight:700}
   .grid{display:block}
-  .fc{border:0;border-bottom:.3px solid var(--line);border-radius:0;padding:.5px 0 1px;margin:0;break-inside:avoid}
-  .f{font-size:10.73px;padding:0 2px;margin:0 0 .5px;border-radius:2px;white-space:normal;text-align:left;overflow:visible}
+  .fc{border:0;border-bottom:.5px dotted #666;border-radius:0;padding:3px 0 5px;margin:0;break-inside:avoid}
+  .fc:last-child{border-bottom:0}
+  .f{font-size:11.80px;padding:1.5px 0 1.5px 5px;margin:1px 0 3px;border-left:1.5px solid #000;border-radius:0;background:none;white-space:normal;text-align:left;overflow:visible;color:#000}
   .f + .f{margin-top:0}
-  .frac>span{padding:0 2px;line-height:1.15}
-  dl.ref{font-size:9.13px;gap:0 3px;line-height:1.13}
-  dl.ref dt{font-size:9.57px}
-  table{font-size:8.99px} th{font-size:8.12px;letter-spacing:0} th,td{padding:.3px 1.5px} td.m{font-size:9.57px}
-  .chip{font-size:8.12px;padding:0 2px;line-height:1.4}
-  .warn,.note{font-size:8.99px;padding:0;margin:.5px 0 0;background:none}
-  .warn{color:var(--warn);font-weight:500}
-  p{margin:0 0 1px}
+  .frac>span{padding:0 2px;line-height:1.2}
+  dl.ref{font-size:9.40px;gap:1px 5px;line-height:1.25}
+  dl.ref dt{font-size:10.00px;color:#000;font-weight:600}
+  dl.ref dd{color:#000}
+  table{font-size:9.20px} th{font-size:8.00px;color:#000;letter-spacing:0} th,td{padding:1px 3px;border-bottom:.5px solid #999} td.m{font-size:10.00px}
+  .chip{font-size:7.80px;padding:0 3px;line-height:1.35;color:#000!important;background:none!important;border:.5px solid #000}
+  .warn,.note{font-size:9.00px;padding:0;margin:2px 0 0;background:none;color:#222}
+  .warn{font-weight:600}
+  b{font-weight:700}
+  p{margin:0 0 2px}
 }
 </style>
 </head>
@@ -338,6 +343,21 @@ nav.side{display:none}
 <dt>P<sub>sin IVA</sub></dt><dd>Precio de venta del activo, ya dividido por 1,21</dd>
 </dl></div>
 
+<div class="fc"><h3>Cartera con churn (altas y bajas)</h3>
+<div class="f">Bajas<sub>t</sub> = Cartera<sub>t−1</sub> · churn &nbsp;·&nbsp; Altas<sub>t</sub> = (Cartera<sub>t</sub> − Cartera<sub>t−1</sub>) + Bajas<sub>t</sub></div>
+<dl class="ref">
+<dt>churn</dt><dd>% de clientes que se van cada año, sobre la cartera del año anterior</dd>
+</dl>
+<p class="note">Lo que se cobra por cliente va sobre la cartera; lo que se cobra al alta (implementación), sobre las altas.</p></div>
+
+<div class="fc"><h3>Market share en puntos</h3>
+<div class="f">share<sub>t</sub> = share<sub>t−1</sub> + puntos &nbsp;·&nbsp; Q<sub>t</sub> = Mercado<sub>t</sub> · share<sub>t</sub></div>
+<p class="note">"Crece 10 puntos" = 6% → 16% → 26%, no × 1,1.</p></div>
+
+<div class="fc"><h3>Canibalización (erosión de ventas)</h3>
+<div class="f">Venta<sub>incremental</sub> = Venta<sub>canal nuevo</sub> · (1 − %canibalizado)</div>
+<p class="note">Venta y CMV solo sobre lo incremental; los costos propios del canal nuevo (logística, comisión) sobre el 100%.</p></div>
+
 </div>
 </section>
 
@@ -435,6 +455,14 @@ nav.side{display:none}
 <dt>q<sub>necesaria</sub></dt><dd>Unidades útiles que tienen que quedar</dd>
 <dt>d</dt><dd>% de desperdicio (no es q × (1 + d))</dd>
 </dl></div>
+
+<div class="fc"><h3>Recargo por horas extra</h3>
+<div class="f">Recargo = Q<sub>extra</sub> · h<sub>u</sub> · (p<sub>extra</sub> − p<sub>normal</sub>) &nbsp;·&nbsp; Q<sub>extra</sub> = máx(0; Producción − Capacidad)</div>
+<dl class="ref">
+<dt>h<sub>u</sub></dt><dd>Horas de MOD por unidad</dd>
+<dt>p</dt><dd>Valor de la hora (extra y normal)</dd>
+</dl>
+<p class="note">EAI aparte del CVu, solo sobre esas unidades y lo más tarde posible.</p></div>
 
 </div>
 </section>
@@ -583,7 +611,9 @@ nav.side{display:none}
 <dt>d<sub>c</sub></dt><dd>Días de cobro a clientes</dd>
 <dt>d<sub>i</sub></dt><dd>Días de inventario</dd>
 <dt>d<sub>p</sub></dt><dd>Días de pago a proveedores</dd>
-</dl></div>
+</dl>
+<div class="f">Liberado = <span class="frac"><span>Saldo</span><span>días actuales</span></span> · Δdías</div>
+<p class="note">Si bajan los días (CxC, inventario): <span class="chip inai">INAI</span> una sola vez. No es un ahorro.</p></div>
 
 <div class="fc"><h3>Variación por año</h3>
 <div class="f">WC<sub>t</sub> = WC<sub>1</sub> · <span class="frac"><span>Q<sub>t</sub></span><span>Q<sub>1</sub></span></span> &nbsp;·&nbsp; ΔWC<sub>t</sub> = WC<sub>t</sub> − WC<sub>t−1</sub></div>
@@ -700,7 +730,8 @@ nav.side{display:none}
 <dl class="ref">
 <dt>D<sub>j</sub></dt><dd>Monto de cada deuda financiera (sin proveedores)</dd>
 <dt>k<sub>j</sub></dt><dd>Su tasa, en TEA</dd>
-</dl></div>
+</dl>
+<p class="note">Sin deuda → K<sub>d</sub> = 0. Hay deuda pero no su tasa → TEA del banco, como supuesto.</p></div>
 
 <div class="fc"><h3>Proporciones</h3>
 <div class="f">X<sub>e</sub> = <span class="frac"><span>E</span><span>E + D</span></span> &nbsp;·&nbsp; X<sub>d</sub> = <span class="frac"><span>D</span><span>E + D</span></span> = <span class="frac"><span>D/PN</span><span>1 + D/PN</span></span></div>
